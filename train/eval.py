@@ -66,6 +66,26 @@ def read_frequency(path: Path, k: int) -> dict[int, list[str]]:
     }
 
 
+def sample_train(path: Path, n: int, seed: int = 20261208) -> dict[int, list[str]]:
+    """Frequency-weighted sample of *seen* train passwords, for context."""
+    import numpy as np
+
+    rows = []
+    with path.open("r", encoding="ascii") as f:
+        for line in f:
+            count_s, pw = line.rstrip("\n").split("\t", 1)
+            rows.append((int(count_s), pw))
+    weights = np.asarray([row[0] for row in rows], dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    take = min(n, len(rows))
+    chosen = rng.choice(len(rows), size=take, replace=False, p=weights / weights.sum())
+    by_len: dict[int, list[str]] = defaultdict(list)
+    for idx in chosen:
+        pw = rows[idx][1]
+        by_len[len(pw)].append(pw)
+    return by_len
+
+
 def recovery(ranks: dict[str, int | None], k: int) -> float:
     if not ranks:
         return 0.0
@@ -94,20 +114,23 @@ def bits_per_char(model, by_len: dict[int, list[str]], batch_size: int = 256) ->
     return total_nll / max(total_chars, 1) / math.log(2.0)
 
 
-def evaluate_model(model, test_by_len, k: int, tag: str) -> dict[str, int | None]:
-    ranks: dict[str, int | None] = {}
-    for length, passwords in sorted(test_by_len.items()):
+def evaluate_model(model, sets: dict[str, dict[int, list[str]]], k: int) -> dict[str, dict[str, int | None]]:
+    """One beam pass per length; rank every supplied set against it."""
+    ranks = {name: {} for name in sets}
+    lengths = sorted({L for by_len in sets.values() for L in by_len})
+    for length in lengths:
         t0 = time.time()
         candidates, _ = beam_candidates(model, length, k)
         lookup = {pw: i + 1 for i, pw in enumerate(candidates)}
-        for pw in passwords:
-            ranks[pw] = lookup.get(pw)
-        hit = sum(1 for pw in passwords if ranks[pw] is not None)
-        print(
-            f"  L={length:>2} n={len(passwords):>5} in top {k}: {hit:>4} "
-            f"({100 * hit / len(passwords):5.1f}%)  {time.time() - t0:5.1f}s",
-            flush=True,
+        for name, by_len in sets.items():
+            for pw in by_len.get(length, []):
+                ranks[name][pw] = lookup.get(pw)
+        hits = " ".join(
+            f"{name} {sum(1 for pw in by_len.get(length, []) if ranks[name][pw] is not None)}"
+            f"/{len(by_len.get(length, []))}"
+            for name, by_len in sets.items()
         )
+        print(f"  L={length:>2} in top {k}: {hits}  {time.time() - t0:5.1f}s", flush=True)
     return ranks
 
 
@@ -118,6 +141,7 @@ def main() -> None:
     parser.add_argument("--freq", type=Path, default=ROOT / "data" / "build" / "counts.tsv")
     parser.add_argument("--k", type=int, default=10_000)
     parser.add_argument("--control", type=Path, default=None, help="random checkpoint for a null check")
+    parser.add_argument("--seen-sample", type=int, default=2000)
     parser.add_argument("--out", type=Path, default=ROOT / "docs" / "findings")
     parser.add_argument("--tag", type=str, default="2026-12-06")
     args = parser.parse_args()
@@ -138,15 +162,22 @@ def main() -> None:
 
     model, cfg = load_model(str(args.checkpoint))
     print(f"model: {cfg.n_layer}L d={cfg.n_embd} h={cfg.n_head}")
+    seen_by_len = (
+        sample_train(ROOT / "data" / "build" / "freq.tsv", args.seen_sample)
+        if args.seen_sample
+        else {}
+    )
     t0 = time.time()
-    ranks = evaluate_model(model, test_by_len, args.k, "model")
+    all_ranks = evaluate_model(model, {"test": test_by_len, "seen": seen_by_len}, args.k)
+    ranks = all_ranks["test"]
+    seen_ranks = all_ranks["seen"]
     model_seconds = time.time() - t0
 
     bpc = bits_per_char(model, test_by_len)
     control = None
     if args.control and args.control.exists():
         random_model, _ = load_model(str(args.control))
-        control_ranks = evaluate_model(random_model, test_by_len, args.k, "control")
+        control_ranks = evaluate_model(random_model, {"test": test_by_len}, args.k)["test"]
         control = {str(k): recovery(control_ranks, k) for k in (100, 1000, 10_000)}
 
     summary = {
@@ -155,6 +186,7 @@ def main() -> None:
         "k": args.k,
         "test_passwords": n,
         "model": {str(k): recovery(ranks, k) for k in (100, 1000, 10_000)},
+        "model_seen": {str(k): recovery(seen_ranks, k) for k in (100, 1000, 10_000)},
         "baseline": {str(k): recovery(baseline, k) for k in (100, 1000, 10_000)},
         "median_rank_model": median_rank(ranks),
         "median_rank_baseline": median_rank(baseline),
@@ -165,10 +197,13 @@ def main() -> None:
     }
     for length in sorted(test_by_len):
         pw = test_by_len[length]
+        seen = seen_by_len.get(length, [])
         summary["per_length"][str(length)] = {
             "n": len(pw),
             "model_hits": sum(1 for p in pw if ranks[p] is not None),
             "baseline_hits": sum(1 for p in pw if baseline[p] is not None),
+            "seen_hits": sum(1 for p in seen if seen_ranks[p] is not None),
+            "seen_n": len(seen),
         }
 
     args.out.mkdir(parents=True, exist_ok=True)
@@ -187,9 +222,12 @@ def main() -> None:
         "",
         "| list | recovery@100 | recovery@1,000 | recovery@10,000 | median rank |",
         "|---|---:|---:|---:|---:|",
-        f"| model (beam, length-conditioned) | {pct(summary['model']['100'])} | "
+        f"| model, unseen types (beam, length-conditioned) | {pct(summary['model']['100'])} | "
         f"{pct(summary['model']['1000'])} | {pct(summary['model']['10000'])} | "
         f"{summary['median_rank_model']} |",
+        f"| model, seen types (same beams) | {pct(summary['model_seen']['100'])} | "
+        f"{pct(summary['model_seen']['1000'])} | {pct(summary['model_seen']['10000'])} | "
+        f"{median_rank(seen_ranks)} |",
         f"| frequency baseline, same length | {pct(summary['baseline']['100'])} | "
         f"{pct(summary['baseline']['1000'])} | {pct(summary['baseline']['10000'])} | "
         f"{summary['median_rank_baseline']} |",
@@ -206,11 +244,14 @@ def main() -> None:
         )
         lines.append("")
     lines += [
-        "| length | test n | model in top K | baseline in top K |",
-        "|---:|---:|---:|---:|",
+        "| length | test n | model in top K | baseline in top K | seen n | model seen in top K |",
+        "|---:|---:|---:|---:|---:|---:|",
     ]
     for length, row in summary["per_length"].items():
-        lines.append(f"| {length} | {row['n']} | {row['model_hits']} | {row['baseline_hits']} |")
+        lines.append(
+            f"| {length} | {row['n']} | {row['model_hits']} | {row['baseline_hits']} | "
+            f"{row['seen_n']} | {row['seen_hits']} |"
+        )
     lines += [
         "",
         "The model was trained on the disjoint train split; the baseline is the "
