@@ -42,14 +42,15 @@ test("golden argmax matches the reference", () => {
   }
 });
 
-test("rank finds a candidate and bounds the list", () => {
-  const six = engine.rank("123456");
-  assert.equal(six.found, true);
-  assert.ok(six.rank >= 1 && six.rank <= six.k);
-  assert.ok(six.k > 0);
-  const eight = engine.rank("password");
-  assert.equal(eight.found, true);
-  assert.ok(eight.rank >= 1 && eight.rank <= eight.k);
+test("every shipped top candidate ranks first", () => {
+  const top = golden.top || {};
+  assert.ok(Object.keys(top).length > 0, "golden.top is missing");
+  for (const [length, password] of Object.entries(top)) {
+    const result = engine.rank(password);
+    assert.equal(result.found, true, `length ${length}: ${password}`);
+    assert.equal(result.rank, 1, `length ${length}: ${password}`);
+    assert.ok(result.k > 0);
+  }
 });
 
 test("unknown passwords are reported as not found, never given a fake rank", () => {

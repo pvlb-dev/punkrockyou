@@ -88,3 +88,16 @@ tidied version.
   message meant the page sat on "loading the model blob" until a submit.
 - Screenshot of the page (random weights, no candidates yet) is fine; the
   blob's real candidates and params come from the trained checkpoint.
+
+### Evaluation set correction
+
+- First recovery smoke (screen checkpoint, K=200) returned 0% for the model
+  *and* for the frequency baseline. The test set was a hash-uniform sample of
+  10k unique passwords out of 14.2M, so almost every item was a count-1 string.
+  That measures "uniform over types", not how people actually pick passwords.
+- Fixed the sample: val/test are still carved by hash *before* the train cap,
+  but the 10k are now drawn from the bucket weighted by source frequency. A
+  ranker is then judged on the occurrence distribution it is supposed to model.
+  Dataset card updated; this is a methodology fix, not a cosmetic one.
+- The running training job had already loaded the old val file; its best-by-val
+  selection uses that. The recovery evaluation uses the new test set.

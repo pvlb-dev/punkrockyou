@@ -4,9 +4,11 @@
         --checkpoint runs/rat-64x4/best.pt --k 10000
 
 For every held-out length, the model's beam search produces its top-K guesses;
-a test password's rank is its position in that list. The baseline is the same
-length-conditioned list built from training frequency, which is the honest
-comparison: a neural guesser has to beat a sorted corpus, not a random string.
+a test password's rank is its position in that list. The test set is disjoint
+from training by type, so the model's number is generalization. The baseline is
+the full-corpus frequency list, including the test passwords themselves: it is
+the ideal-list reference an attacker would have, not an equal-data competitor.
+Both facts are stated in the report.
 """
 
 from __future__ import annotations
@@ -39,18 +41,29 @@ def read_passwords(path: Path) -> dict[int, list[str]]:
     return by_len
 
 
-def read_frequency(path: Path) -> dict[int, list[str]]:
-    """Training passwords per length, most frequent first."""
-    by_len: dict[int, list[tuple[int, str]]] = defaultdict(list)
+def read_frequency(path: Path, k: int) -> dict[int, list[str]]:
+    """Top-k passwords per length from a frequency table, most frequent first.
+
+    The full corpus (``counts.tsv``) is 14M rows; keep one bounded heap per
+    length so the baseline does not need the table in memory.
+    """
+    import heapq
+
+    heaps: dict[int, list[tuple[int, str]]] = defaultdict(list)
     with path.open("r", encoding="ascii") as f:
         for line in f:
             count_s, pw = line.rstrip("\n").split("\t", 1)
-            by_len[len(pw)].append((int(count_s), pw))
-    out: dict[int, list[str]] = {}
-    for length, rows in by_len.items():
-        rows.sort(key=lambda item: (-item[0], item[1]))
-        out[length] = [pw for _, pw in rows]
-    return out
+            length = len(pw)
+            heap = heaps[length]
+            item = (int(count_s), pw)
+            if len(heap) < k:
+                heapq.heappush(heap, item)
+            elif item[0] > heap[0][0]:
+                heapq.heapreplace(heap, item)
+    return {
+        length: [pw for _, pw in sorted(heap, key=lambda item: (-item[0], item[1]))]
+        for length, heap in heaps.items()
+    }
 
 
 def recovery(ranks: dict[str, int | None], k: int) -> float:
@@ -102,7 +115,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, default=ROOT / "runs" / "rat-64x4" / "best.pt")
     parser.add_argument("--test", type=Path, default=ROOT / "data" / "build" / "test.txt")
-    parser.add_argument("--freq", type=Path, default=ROOT / "data" / "build" / "freq.tsv")
+    parser.add_argument("--freq", type=Path, default=ROOT / "data" / "build" / "counts.tsv")
     parser.add_argument("--k", type=int, default=10_000)
     parser.add_argument("--control", type=Path, default=None, help="random checkpoint for a null check")
     parser.add_argument("--out", type=Path, default=ROOT / "docs" / "findings")
@@ -114,7 +127,7 @@ def main() -> None:
     print(f"test passwords: {n:,} over lengths {min(test_by_len)}..{max(test_by_len)}")
 
     t0 = time.time()
-    freq = read_frequency(args.freq)
+    freq = read_frequency(args.freq, args.k)
     baseline: dict[str, int | None] = {}
     for length, passwords in test_by_len.items():
         top = freq.get(length, [])[: args.k]
@@ -200,9 +213,14 @@ def main() -> None:
         lines.append(f"| {length} | {row['n']} | {row['model_hits']} | {row['baseline_hits']} |")
     lines += [
         "",
+        "The model was trained on the disjoint train split; the baseline is the "
+        "full-corpus frequency list and therefore already contains the held-out "
+        "passwords. Read the baseline as the ideal-list reference, not as an "
+        "equal-data competitor. Neither list gives a password an invented rank.",
+        "",
         "The beam width equals K, so the model list is its top-K under beam search. "
         "A password that scores above the last shipped candidate but is absent from "
-        "the beam is reported as not found, never given an invented rank.",
+        "the beam is reported as not found.",
     ]
     md_path = args.out / f"{args.tag}-recovery.md"
     md_path.write_text("\n".join(lines) + "\n")

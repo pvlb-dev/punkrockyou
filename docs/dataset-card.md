@@ -40,12 +40,15 @@ The split is a deterministic hash of the password itself:
 | split | bucket | rows |
 |---|---|---:|
 | train | 0 to 89 | 1,000,000 (capped, most frequent first) |
-| val | 90 to 94 | 10,000 (sampled by hash) |
-| test | 95 to 99 | 10,000 (sampled by hash) |
+| val | 90 to 94 | 10,000 (sampled by frequency from the bucket) |
+| test | 95 to 99 | 10,000 (sampled by frequency from the bucket) |
 
-The val and test sets are carved **before** the train cap, so they are not
-biased toward rare passwords. The train list is ordered by source frequency;
-the released CSVs are not otherwise sorted.
+The val and test sets are carved **before** the train cap and sampled from
+their hash bucket **weighted by source frequency**, so they follow the
+occurrence distribution of real passwords rather than the uniform-over-types
+distribution (which would be dominated by rare strings and make any ranker
+look useless). The train list is ordered by source frequency; the released
+CSVs are not otherwise sorted.
 
 Counts: 14,344,391 source lines, 14,222,035 kept, 122,356 dropped.
 No password appears in more than one split.

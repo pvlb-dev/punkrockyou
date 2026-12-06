@@ -28,6 +28,8 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
+
 from data.filter import filter_line, split_bucket
 from train.vocab import vocab_payload
 
@@ -112,6 +114,12 @@ def split_counts(
     test_cap: int,
     train_cap: int,
 ) -> dict[str, int]:
+    """Split types by hash, then sample val/test by frequency inside the bucket.
+
+    A password is in exactly one split by construction. Sampling the buckets by
+    frequency (instead of by hash order) makes val/test follow the occurrence
+    distribution of real passwords rather than the uniform-over-types one.
+    """
     pools = {
         "train": tmp_dir / "train_pool.tsv",
         "val": tmp_dir / "val_pool.tsv",
@@ -137,20 +145,30 @@ def split_counts(
         for fh in handles.values():
             fh.close()
 
-    q = shlex.quote
     out = {}
     for kind in ("val", "test"):
         cap = val_cap if kind == "val" else test_cap
         dest = tmp_dir / f"{kind}.txt"
-        ordered = tmp_dir / f"{kind}_sorted.tsv"
-        shell(f"sort -t$'\\t' -k1,1 -o {q(str(ordered))} {q(str(pools[kind]))}", tmp_dir)
-        shell(f"head -n {cap} {q(str(ordered))} | cut -f3 > {q(str(dest))}", tmp_dir)
+        rows = []
+        with pools[kind].open(encoding="ascii") as fin:
+            for line in fin:
+                digest, count_s, password = line.rstrip("\n").split("\t")
+                rows.append((digest, int(count_s), password))
+        weights = np.asarray([row[1] for row in rows], dtype=np.float64)
+        rng = np.random.default_rng(20261206 + (0 if kind == "val" else 1))
+        take = min(cap, len(rows))
+        chosen = rng.choice(len(rows), size=take, replace=False, p=weights / weights.sum())
+        selected = sorted(rows[i] for i in chosen)
+        with dest.open("w", encoding="ascii", newline="\n") as fout:
+            for _, _, password in selected:
+                fout.write(password + "\n")
         out[kind] = sum(1 for _ in dest.open(encoding="ascii"))
         pools[kind] = dest
 
     train_dest = tmp_dir / "train.txt"
     freq_dest = tmp_dir / "freq.tsv"
     ordered = tmp_dir / "train_sorted.tsv"
+    q = shlex.quote
     shell(
         f"sort -t$'\\t' -k2,2nr -k1,1 -o {q(str(ordered))} {q(str(pools['train']))}",
         tmp_dir,
@@ -227,7 +245,7 @@ def main() -> None:
             "drop": ["colon separator", "email-shaped", "ipv4", "md5/sha1/sha256 hex"],
         },
         "split": {
-            "rule": "sha256(password)[:8] mod 100",
+            "rule": "sha256(password)[:8] mod 100; train 0..89, val 90..94, test 95..99; val/test sampled by frequency inside the bucket",
             "train": [0, 90],
             "val": [90, 95],
             "test": [95, 100],
