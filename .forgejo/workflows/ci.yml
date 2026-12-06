@@ -21,6 +21,7 @@ jobs:
 
       - name: Python tests (no torch)
         run: |
+          export PATH="$HOME/.local/bin:$PATH"
           uv sync --locked
           uv run pytest -q
 
