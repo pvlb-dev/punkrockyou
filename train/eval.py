@@ -142,6 +142,8 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=10_000)
     parser.add_argument("--control", type=Path, default=None, help="random checkpoint for a null check")
     parser.add_argument("--seen-sample", type=int, default=2000)
+    parser.add_argument("--precision", choices=["q4", "fp32"], default="q4",
+                        help="q4 = the dequantised weights the page ships")
     parser.add_argument("--out", type=Path, default=ROOT / "docs" / "findings")
     parser.add_argument("--tag", type=str, default="2026-12-06")
     args = parser.parse_args()
@@ -162,6 +164,11 @@ def main() -> None:
 
     model, cfg = load_model(str(args.checkpoint))
     print(f"model: {cfg.n_layer}L d={cfg.n_embd} h={cfg.n_head}")
+    if args.precision == "q4":
+        from export.export_blob import build_entries, dequantized_model
+
+        model = dequantized_model(model, build_entries(model))
+        print("evaluating the q4 weights (what the page ships)")
     seen_by_len = (
         sample_train(ROOT / "data" / "build" / "freq.tsv", args.seen_sample)
         if args.seen_sample
@@ -184,6 +191,7 @@ def main() -> None:
         "checkpoint": str(args.checkpoint),
         "params": sum(p.numel() * (2 if p.is_complex() else 1) for p in model.parameters()),
         "k": args.k,
+        "precision": args.precision,
         "test_passwords": n,
         "model": {str(k): recovery(ranks, k) for k in (100, 1000, 10_000)},
         "model_seen": {str(k): recovery(seen_ranks, k) for k in (100, 1000, 10_000)},
@@ -217,7 +225,8 @@ def main() -> None:
         f"# Recovery on held-out passwords, {args.tag}",
         "",
         f"Model: `{args.checkpoint}` ({summary['params']:,} params, "
-        f"{cfg.n_layer} layers, d={cfg.n_embd}, {cfg.n_head} heads). "
+        f"{cfg.n_layer} layers, d={cfg.n_embd}, {cfg.n_head} heads, "
+        f"**{args.precision}** weights). "
         f"Test: {n:,} held-out RockYou passwords, beam top {args.k:,} per length.",
         "",
         "| list | recovery@100 | recovery@1,000 | recovery@10,000 | median rank |",
