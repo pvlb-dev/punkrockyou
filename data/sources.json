@@ -1,0 +1,25 @@
+{
+  "seclists": {
+    "repo": "danielmiessler/SecLists",
+    "commit": "c2920da8a685ea1a0c88ddbe0898a650b006ba5d",
+    "licence": "MIT (SecLists packaging; the wordlists themselves are leaked data)"
+  },
+  "sources": [
+    {
+      "name": "rockyou",
+      "role": "train corpus",
+      "origin": "RockYou 2009 breach, frequency list packaged by SecLists",
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/c2920da8a685ea1a0c88ddbe0898a650b006ba5d/Passwords/Leaked-Databases/rockyou-withcount.txt.tar.gz",
+      "sha256": "f006343ca69dbf6de1e71b93895e0571f115be0a0226bc9df4d83526e11bbe2b",
+      "archive": "rockyou-withcount.txt",
+      "withcount": true
+    },
+    {
+      "name": "pwdb-1m",
+      "role": "external check, never trained on",
+      "origin": "SecLists compiled Pwdb top-1M list",
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/c2920da8a685ea1a0c88ddbe0898a650b006ba5d/Passwords/Common-Credentials/Pwdb_top-1000000.txt",
+      "sha256": "e9a88f67aafe65496682dc374559ee714e978bee50314767494c3e37a18c9fc8"
+    }
+  ]
+}
