@@ -1,0 +1,12 @@
+{
+  "title": "punkrockyou filtered password set",
+  "id": "REPLACE_WITH_KAGGLE_USER/punkrockyou-filtered-passwords",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "subtitle": "Filtered RockYou-style passwords, password column only, hash-split train/val/test",
+  "description": "Derived from the RockYou 2009 leak as packaged by SecLists (commit c2920da8a685ea1a0c88ddbe0898a650b006ba5d). Printable ASCII, 4-32 characters, deduplicated, hash-split. Passwords only; no usernames, e-mails or IPs. See README.md for sources, filters and licence notes.",
+  "isPrivate": true
+}

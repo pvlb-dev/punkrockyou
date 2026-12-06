@@ -1,0 +1,90 @@
+# Work log - punkrockyou
+
+Chronological. Commands, decisions and dead ends. The writeup and the blog post
+are reconstructed from this file, so it records what actually happened, not the
+tidied version.
+
+## 2026-12-06
+
+### Reading the kickoff
+
+- `ml-lab/punkrockyou#1` read in full: 6 scope items, 3 deliverables, a dataset
+  release, and a boundary that the website is a different project.
+- The repo was still the seed: placeholder `AGENTS.md`, tracked `AGENTS.d/`,
+  template README, `ci.yml` whose only step is `exit 1`.
+- Found the pieces: `ml-lab/tardits` (RAT, v0.3.0 on PyPI), `ml-lab/wink` (the
+  5 MB browser-toy precedent), `agentic/tardits` (private notes).
+- Confirmed "the ThinkCentre" is `srvbtw`, this box: the ops migration note says
+  `the ThinkCentre M900 Tiny (srvbtw, Arch)`. CPU only, 4 cores, no GPU. No
+  rented compute, so training happens here.
+- No exporter and no length conditioning in `tardits`. `ttrain` slices random
+  flat text windows, which would throw away a per-password length prefix.
+- Measured a pure-JS RAT step (single thread): 3,486 steps/s at d=48/L4,
+  985 steps/s at d=64/L6. Scoring one password is milliseconds; a live top-10k
+  search would be 10 to 30 seconds and hundreds of MB of frontier state.
+
+### Setup
+
+- Branch `feat/password-rat`.
+- Filled the `AGENTS.md` table (project, purpose, repo, origin, knowledge repo,
+  package `none`).
+- Created private `agentic/punkrockyou` with `README.md`, `GIT.md`,
+  `workflow.md`, `architecture.md`, `gotchas.md`, `input/`. The `fortea`
+  bootstrap has no org argument, so this needed `POST /api/v1/orgs/agentic/repos`
+  (filed `dsh-plugins/dsh-fortea#92`).
+- `git rm -r --cached AGENTS.d`, `.gitignore` takes over. Cloned the knowledge
+  repo into `AGENTS.d/`.
+- Labels: house bootstrap plus `area/data|train|export|web|eval|docs`.
+- Milestone #33 "Can a 260k RAT on one CPU outguess a frequency list?", kickoff
+  #1 attached to it, sub-issues #2 to #8.
+
+### Data
+
+- Pinned `danielmiessler/SecLists` at `c2920da8a685ea1a0c88ddbe0898a650b006ba5d`:
+  `rockyou.txt.tar.gz` (53,291,283 bytes, 14,344,391 lines) and
+  `Pwdb_top-1000000.txt` (external check only, not trained on).
+- Filter: printable ASCII 33-126, length 4-32, drop `:` dump separators,
+  e-mail-shaped lines, IPv4 lines and 32/40/64 hex digests. Dedupe and count
+  with on-disk `sort`/`uniq`; the 14M-line list never fits in the Python heap.
+- First filter version dropped every line containing `@`, which threw away
+  real passwords like `P@ssw0rd`. Changed to an e-mail-shaped regex.
+- First build died with exit 141: `sort | head` under `pipefail` returns SIGPIPE.
+  Fixed by sorting to a file first, then `head | cut`.
+- Split rule: `sha256(password)[:8] mod 100`, train 0-89, val 90-94, test 95-99.
+  Val/test are taken before the 1M train cap, so the held-out set is not biased
+  to rare passwords. Train keeps counts (capped at 100 for sampling) so the
+  model learns leaked-corpus frequency, not just shape.
+
+### Correction: the source needs frequencies
+
+- The first build used `rockyou.txt`, which is a *unique* list: 14,344,391
+  lines, 14,222,035 unique, no duplicates. Every count was 1, so the "top 1M"
+  was effectively a hash sample and `123456` was not even in it.
+- Switched to `rockyou-withcount.txt.tar.gz` (SHA256 `f006343c...`) from the
+  same SecLists commit. `stream_filter` now parses `count password`, and the
+  split/train ordering uses the counts. Top of the train list is now
+  `123456` (290,729), `12345` (79,076), `123456789` (76,789).
+- The split hashes did not change for val/test (`sha256(password)` only), so
+  the old held-out sets are still valid; only train changed.
+
+### Training
+
+- First smoke run padded every batch to `block_size=40`: 0.76 s/step, a
+  20k-step run would have taken 4.2 hours.
+- Grouped training batches by length and padded to the batch's own length:
+  0.157 s/step, 4.8x faster, same sampling distribution (length chosen in
+  proportion to its total weight, then documents by count inside the length).
+- Screened 96x4 and 64x5 against 64x4 before the full run.
+
+### Browser
+
+- The JS engine first disagreed with PyTorch by up to 2 nats per password.
+  The readout used `q[value_index]` where the broadcast needs
+  `q[key_index]`; after the fix the NLL matches to 5e-6 on every golden case.
+- Headless Chromium aborts in this sandbox unless `HOME` is redirected to a
+  writable directory and `--user-data-dir` is explicit. The crashpad handler
+  is the part that fails.
+- The worker now loads the blob eagerly on startup; waiting for the first
+  message meant the page sat on "loading the model blob" until a submit.
+- Screenshot of the page (random weights, no candidates yet) is fine; the
+  blob's real candidates and params come from the trained checkpoint.

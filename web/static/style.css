@@ -1,0 +1,265 @@
+:root {
+  --bg: #0b0d10;
+  --panel: #12161c;
+  --panel-2: #171c24;
+  --ink: #e8edf4;
+  --muted: #93a0b4;
+  --accent: #f04e6e;
+  --accent-2: #ffd166;
+  --good: #57d6a0;
+  --warn: #ff8f5a;
+  --line: #263041;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+header {
+  margin-bottom: 2.5rem;
+}
+
+.kicker {
+  font-family: var(--mono);
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.kicker span {
+  color: var(--accent);
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 0.9rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.6rem;
+}
+
+.lede,
+.how p,
+.sample p {
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+form,
+.result,
+.sample,
+.how {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.inline {
+  display: inline;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+input[type="password"],
+select {
+  flex: 1 1 14rem;
+  min-width: 0;
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.8rem 0.9rem;
+  font-size: 1rem;
+  font-family: var(--mono);
+}
+
+input[type="password"]:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+select {
+  flex: 0 0 5rem;
+}
+
+.status {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.7rem 0 0;
+}
+
+.status.ready {
+  color: var(--good);
+}
+
+.privacy-line {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0.9rem 0 0;
+  border-left: 2px solid var(--accent);
+  padding-left: 0.7rem;
+}
+
+.result .headline {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.5rem;
+}
+
+.result.weak .headline {
+  color: var(--warn);
+}
+
+.result.strong .headline {
+  color: var(--good);
+}
+
+.result.error .headline,
+.result.error p {
+  color: var(--warn);
+}
+
+.result p {
+  margin: 0 0 0.6rem;
+}
+
+.result .detail,
+.result .privacy {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.placeholder {
+  color: var(--muted);
+  margin: 0;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+
+.times div {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.times span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.times strong {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+}
+
+.guesses {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  color: var(--accent-2);
+  word-break: break-all;
+  min-height: 1.4rem;
+}
+
+footer {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .result.weak .headline,
+  .result.strong .headline {
+    animation: pop 180ms ease-out;
+  }
+  @keyframes pop {
+    from {
+      transform: translateY(3px);
+      opacity: 0.4;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
