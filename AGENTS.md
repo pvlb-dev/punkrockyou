@@ -102,8 +102,10 @@ authority, not a reason to stop.
 - **The agent may tag on a green `master`.** Shipping a version is not an
   operator-only action; creating repo secrets is (see `AGENTS.d/forge.md`).
 
-`.forgejo/workflows/ci.yml` in this repo is a **skeleton, not a green build** — its
-only step is `exit 1` on purpose, so nothing false is asserted.
+`.forgejo/workflows/ci.yml` in this repo is a real workflow: Python tests with
+no torch (the data, manifest and blob-schema tests), the Node engine parity
+test against the committed golden fixtures, the page-size budget and the
+privacy guard. Torch training and export run locally on srvbtw, not in CI.
 
 When the first release is due, copy all four from **`dsh-plugins/dsh-gitea@master`**:
 `ci.yml`, `publish.yml`, `publish-npmjs.yml`, `release.yml`, plus
