@@ -13,8 +13,27 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      # Replace with the project's real toolchain. Keep the job under ~1 GB.
-      - name: Build and test
+
+      - name: Install uv
         run: |
-          echo "replace this step"
-          exit 1
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Python tests (no torch)
+        run: |
+          uv sync --locked
+          uv run pytest -q
+
+      - name: Browser engine tests
+        run: node --test web/tests/
+
+      - name: Page size budget
+        run: node scripts/check_page_size.mjs
+
+      - name: Privacy guard
+        run: node scripts/no_network_check.mjs
+
+      - name: Blob manifest present
+        run: |
+          test -s web/static/model.bin
+          test -s web/static/golden.json
