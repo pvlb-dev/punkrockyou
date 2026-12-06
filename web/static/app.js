@@ -68,9 +68,9 @@ function humanTime(seconds) {
 
 function verdict(rank) {
   if (rank === null) return ["survives", "not in the model's shipped top guesses"];
-  if (rank <= 100) return ["very weak", "among the model's first 100 guesses"];
-  if (rank <= 1000) return ["weak", "inside the first 1,000 guesses"];
-  return ["common", `guess number ${rank}`];
+  if (rank <= 100) return ["very weak", "It is among the model's first 100 guesses."];
+  if (rank <= 1000) return ["weak", "It is inside the model's first 1,000 guesses."];
+  return ["common", `It is guess number ${rank}.`];
 }
 
 function valid(password) {
@@ -108,7 +108,7 @@ async function runCheck() {
     result.innerHTML = `
       <p class="headline">${word}</p>
       <p>${foundLine}</p>
-      <p class="detail">${detail}. Model surprise: <strong>${data.bitsPerChar.toFixed(2)} bits/char</strong>.</p>
+      <p class="detail">${detail} Model surprise: <strong>${data.bitsPerChar.toFixed(2)} bits/char</strong>.</p>
       <div class="times">
         <div><span>offline, 10^9 guesses/s</span><strong>${
           data.found ? humanTime(data.rank / rate) : humanTime(capacity / rate) + "+"

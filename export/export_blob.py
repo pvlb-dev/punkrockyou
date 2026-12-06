@@ -184,6 +184,7 @@ def write_blob(path: Path, model, entries, candidates, length_table, logp_table)
         candidate_body += raw
         candidates.append(offsets)
 
+    align(tensor_body, 4)
     payload = bytes(tensor_body) + bytes(candidate_body)
     header = {
         "format": "prky-1",
@@ -282,6 +283,7 @@ def main() -> None:
                 "top5_first": top5,
             }
         )
+    golden["top"] = {str(L): passwords[0] for L, passwords in table.items() if passwords}
     args.golden.parent.mkdir(parents=True, exist_ok=True)
     args.golden.write_text(json.dumps(golden, indent=1) + "\n")
 
