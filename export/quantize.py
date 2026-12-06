@@ -38,13 +38,15 @@ def dequantize_matrix(
     pad: int,
     group: int = GROUP,
 ) -> np.ndarray:
+    packed = np.asarray(packed).reshape(-1)
+    scales = np.asarray(scales).reshape(-1)
     cols_p = cols + pad
     groups = cols_p // group
     out = np.empty((rows, cols_p), dtype=np.float32)
     p = 0
     for r in range(rows):
         for g in range(groups):
-            s = scales[r * groups + g]
+            s = float(scales[r * groups + g])
             pair = packed[p : p + group // 2]
             p += group // 2
             codes = np.empty(group, dtype=np.int16)
