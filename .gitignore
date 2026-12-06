@@ -13,4 +13,14 @@ __pycache__/
 .DS_Store
 *.swp
 
-# AGENTS.d/ is added by the new project's first five minutes, not here.
+# the private knowledge clone, never tracked in the project
+AGENTS.d/
+
+# project data and runs (regenerated from pinned public sources)
+data/raw/
+data/build/
+dataset/dist/
+runs/
+.uv-cache/
+*.pt
+*.mp4

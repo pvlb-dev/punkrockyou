@@ -1,32 +1,48 @@
-# <project>
+# punkrockyou
 
-One paragraph: what this is, who it is for, and what "working" means.
+A tiny **TARDITS** model that guesses passwords in the style of a leaked corpus,
+and a browser tool that tells you how many of those guesses your password
+survives. Both run client-side, on one page under 5 MB, with no server call: the
+password never leaves the browser.
 
-The agent contract is [`AGENTS.md`](AGENTS.md). The detail lives in `AGENTS.d/`,
-a separate private repo that is deliberately not part of this one.
+The model is a **RAT** (Recurrent Attention Transformer) at level 1 (complex),
+around a quarter of a million parameters, trained on the CPU of the home server.
+The guesses are a deterministic artifact of that model; the page runs the same
+model to score your password and to generate sample guesses live.
 
-## First five minutes in a new project
+- Architecture and evidence: [`docs/index.md`](docs/index.md) (filled as runs finish)
+- Work log that this repo is reconstructed from: [`docs/log.md`](docs/log.md)
+- The agent contract is [`AGENTS.md`](AGENTS.md); detail lives in `AGENTS.d/`,
+  a separate private repo that is deliberately not part of this one.
 
-This repo is a **template**. Create the project repo from it, then:
+## Run the page
 
 ```bash
-git clone git@git.pvlb.dev:<org>/<project>.git
-cd <project>
-git remote set-url origin git@git.pvlb.dev:<org>/<project>.git
-
-# AGENTS.d/ ships tracked so the clone has the auth instructions.
-# Untrack it, keep the files, and let git ignore the directory from now on.
-git rm -r --cached -q AGENTS.d
-printf 'AGENTS.d/
-' >> .gitignore
-
-git clone git@git.pvlb.dev:agentic/<project> AGENTS.d   # when the knowledge repo exists
-git branch -m master                                   # if the clone came up as main
+python -m http.server 8000 -d web
+# open http://127.0.0.1:8000
 ```
 
-Then fill the table at the top of `AGENTS.md`, write the first paragraph below,
-apply the labels with `gitea_label_bootstrap {owner, repo, confirm: true}` and
-open the first issue.
+The first load fetches `web/static/model.bin` once; after that the ranking runs
+offline in a Web Worker.
 
-**Done means:** `git push` works, `git status` does not list `AGENTS.d/`, and the
-first issue is labelled. Not before.
+## Reproduce the model
+
+```bash
+uv sync
+uv run python data/build.py            # download, filter, split (pinned sources)
+uv run python train/train.py -c train/config.yaml
+uv run python export/export_blob.py --checkpoint runs/rat-64x4/best.pt
+```
+
+The dataset release is generated from the same pipeline and published with the
+source attribution in [`docs/dataset-card.md`](docs/dataset-card.md).
+
+## Status
+
+Kickoff is tracked in the Forgejo issue tracker under the milestone
+"Can a 260k RAT on one CPU outguess a frequency list?".
+
+## License
+
+Apache-2.0 for the code; the derived password list keeps the terms of its
+sources (see `docs/dataset-card.md`).

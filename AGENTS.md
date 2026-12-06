@@ -1,16 +1,13 @@
-# AGENTS.md — {{project}} on srvbtw
-
-> **Fill this table in before you start. Everything else in this file already
-> works.** Six values, and an agent can work without asking a single question.
+# AGENTS.md — punkrockyou on srvbtw
 
 | field | value |
 |---|---|
-| project | `<name>` |
-| purpose | `<one line: what it is and what "working" means>` |
-| org / repo | `<org>/<name>` |
-| origin | `git@git.pvlb.dev:<org>/<name>.git` |
-| knowledge repo | `git@git.pvlb.dev:agentic/<name>.git` |
-| package | `none` / `pypi:<name>` / `npm:@pvlb/<name>` / `forgejo:<org>/<name>` |
+| project | `punkrockyou` |
+| purpose | A tiny TARDITS RAT that guesses leaked-corpus passwords and a browser strength meter that ranks one password against the model's top guesses, offline; working means the page ranks a password with no server call and the repo reports recovery@10k on held-out data |
+| org / repo | `ml-lab/punkrockyou` |
+| origin | `git@git.pvlb.dev:ml-lab/punkrockyou.git` |
+| knowledge repo | `git@git.pvlb.dev:agentic/punkrockyou.git` |
+| package | `none` |
 
 You are **Deeps**; the operator is **Master**. The machine manual is the `ops`
 wiki. **This file wins over it** on anything project-specific — and the wiki is
@@ -21,9 +18,9 @@ rules, the trigger table and the traps that bite first.
 
 ## AGENTS.d — the private knowledge repo, not part of this repo
 
-`AGENTS.d/` is a **separate private clone**. This template ships a starter copy so
-a new project has the auth instructions immediately; **it must be untracked in the
-new project**, see *First five minutes*.
+`AGENTS.d/` is a **separate private clone**. The seed shipped a starter copy so
+a new project had the auth instructions immediately; in this project it is
+**untracked and gitignored**, and the project's own clone is the authority.
 
 ```bash
 git clone <knowledge repo from the table above> AGENTS.d
@@ -149,32 +146,20 @@ Add a row the first time a task makes you read a file twice.
 ```text
 AGENTS.md               this map
 README.md               what this is
-.gitignore              build/editor noise; AGENTS.d/ is added per project
-.forgejo/workflows/     CI; ci.yml is a skeleton, red on purpose
-AGENTS.d/               private knowledge clone (tracked here, untracked per project)
+LICENSE                 Apache-2.0 (code)
+.forgejo/workflows/     CI (docker runner, master + workflow_dispatch)
+data/                   pinned sources, filter/split, gitignored build output
+train/                  model config, document trainer, evaluation
+export/                 q4 quantiser, beam search, binary blob
+web/                    self-contained page + committed model blob + tests
+docs/                   log, writeup, dataset card, findings
+AGENTS.d/               private knowledge clone (gitignored, never tracked)
   GIT.md                auth and signing
   input/                the drop box, gitignored contents
 ```
 
-## First five minutes
-
-```bash
-git remote set-url origin <origin from the table above>
-git branch -m master                 # if the clone came up as main
-
-# AGENTS.d/ ships tracked so the clone has the auth instructions. It must not be
-# tracked in the project: untrack it, keep the files, and ignore the directory.
-git rm -r --cached -q AGENTS.d
-printf 'AGENTS.d/
-' >> .gitignore
-```
-
-Then: fill the table at the top, write `README.md`'s first paragraph, replace
-`AGENTS.d/GIT.md` with this project's own knowledge clone when one exists, apply
-the label set **to this repo** with `gitea_label_bootstrap {owner, repo, confirm:
-true}` (labels are per repo in Forgejo, there is no org-wide operation), and open
-the first issue. **Setup is complete when `git push` works, `git status` does not
-list `AGENTS.d/`, and the first issue is labelled.** Not before.
+Setup is complete: `git push` works, `git status` does not list `AGENTS.d/`, and
+the kickoff issue is labelled and under its milestone.
 
 ## House rule: keep this file small
 
