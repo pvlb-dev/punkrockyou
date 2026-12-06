@@ -101,3 +101,25 @@ tidied version.
   Dataset card updated; this is a methodology fix, not a cosmetic one.
 - The running training job had already loaded the old val file; its best-by-val
   selection uses that. The recovery evaluation uses the new test set.
+
+### Evaluation design, final
+
+- The test set stays disjoint from train by type (hash bucket 95-99), sampled
+  by frequency inside the bucket. The model's number is therefore
+  generalization to unseen passwords.
+- The baseline is the **full-corpus** frequency list (all 14.2M types,
+  including the test passwords). It is an ideal-list reference, not an
+  equal-data competitor, and the report says so. A train-only baseline would
+  recover 0% by construction and measure nothing.
+- A 2k frequency-weighted sample of *seen* train types is ranked against the
+  same beams, to show the gap between ranking what the model saw and
+  generalizing to what it did not.
+- At K=100 on the 2.5k screen checkpoint: seen 2.7%, unseen 0.2%, baseline
+  0.5%. This is a hard test; the final number is the one that matters.
+
+### Training progress
+
+- 20k steps, 96x4, ~0.46 s/step under load: step 2000 at 927 s, val bpc
+  4.2702 (screen at 2.5k: 4.2781). First checkpoint saved at step 1000.
+- The running job loaded the pre-weighting val file at startup; the recovery
+  evaluation uses the new frequency-weighted test set.
