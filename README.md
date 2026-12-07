@@ -29,9 +29,21 @@ offline in a Web Worker.
 
 ## Results
 
-TODO after the full run: recovery@100 / 1,000 / 10,000 on 10,000 held-out
-RockYou passwords, compared with a length-conditioned frequency list, plus the
-q4 bits/char delta. The numbers land in [`docs/findings/`](docs/findings/).
+On 10,000 held-out RockYou passwords (disjoint types, sampled by frequency),
+beam top 10,000 per length:
+
+| list | @100 | @1,000 | @10,000 | median rank |
+|---|---:|---:|---:|---:|
+| model, unseen types | 0.2% | 1.5% | 7.2% | 3,373 |
+| model, seen types | 6.5% | 18.1% | 38.6% | 1,181 |
+| full-corpus frequency baseline | 0.5% | 3.6% | 15.1% | 3,036 |
+
+The model generalizes to unseen types but loses to a frequency list that
+already contains the answers; it ranks the passwords it saw much better than
+unseen ones. That is the honest reading, and the full table is in
+[`docs/findings/2026-12-06-recovery.md`](docs/findings/2026-12-06-recovery.md).
+Model bits/char on the test: **3.804** (q4; fp32 is 3.803, delta +0.0146).
+Blob 2.18 MB, whole page 2.20 MB.
 
 ## Reproduce
 

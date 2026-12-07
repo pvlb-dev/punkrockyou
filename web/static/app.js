@@ -52,8 +52,7 @@ worker.onerror = (event) => {
 function humanCount(n) {
   if (n >= 1e9) return `${(n / 1e9).toFixed(1)} billion`;
   if (n >= 1e6) return `${(n / 1e6).toFixed(1)} million`;
-  if (n >= 1e3) return `${(n / 1e3).toFixed(1)} thousand`;
-  return String(n);
+  return n.toLocaleString("en-US");
 }
 
 function humanTime(seconds) {

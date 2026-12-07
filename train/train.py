@@ -81,6 +81,7 @@ def main() -> None:
     parser.add_argument("-c", "--config", type=Path, default=ROOT / "train" / "config.yaml")
     parser.add_argument("--smoke", type=int, default=0, help="override max_iters for a timing run")
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--init", type=Path, default=None, help="warm-start from a checkpoint")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text())
@@ -99,6 +100,10 @@ def main() -> None:
 
     modelconf = ModelConfig(vocab_size=VOCAB_SIZE, **model_cfg)
     model = build_model(arch, modelconf)
+    if args.init:
+        init = torch.load(args.init, map_location="cpu", weights_only=False)
+        model.load_state_dict(init["model_state_dict"])
+        print(f"initialised from {args.init}")
     print(f"model: {type(model).__name__} {real_params(model):,} params")
 
     block = int(modelconf.block_size)

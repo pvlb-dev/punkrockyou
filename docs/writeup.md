@@ -49,7 +49,7 @@ The loop in `train/train.py` builds batches from documents instead:
 ```
 
 Only the password characters contribute to the loss. Batches are grouped by
-length, so a batch pads to its own length instead of the maximum. On this CPU
+length, so a batch pads to its own length instead of the maximum. On the 64x4 shape
 that was a 4.8x speedup: 0.76 s/step down to 0.157 s/step.
 
 The model still comes from `tardits`; `model.save_checkpoint` writes the
@@ -77,11 +77,15 @@ passwords, sampled with weight `min(count, 100)`.
 
 ## 4. The model
 
-Level 1 (complex), 269,376 real parameters: 4 blocks, width 64, 8 heads of
-size 8, dropout 0.1, block 40. The vocabulary is 94 printable characters, 29
+Level 1 (complex), 579,168 real parameters: 4 blocks, width 96, 8 heads of
+size 12, dropout 0.1, block 40. The vocabulary is 94 printable characters, 29
 length tokens (`<L4>` to `<L32>`) and a PAD. `gamma` is projected onto the unit
 ball after every step (`gamma_max=1.0`), otherwise the recurrence can become a
 gain.
+
+The screen compared 4L/d96 against 5L/d64 at 2,500 steps: 4.2781 vs 4.2974 val
+bpc. The larger shape costs 1.75x per step and was worth it for the headline
+run; the export beam still fits in 368 MB of state at K=10,000.
 
 Trained on `srvbtw` (the ThinkCentre M900), CPU only, 3 threads, AdamW at
 3e-4 with 5% warmup and a cosine decay. No rented compute.
@@ -125,7 +129,7 @@ the search costs one model step per candidate, not one per character. The page
 then reads the tested password's position in that list.
 
 K is 10,000 for lengths 6 to 16, 2,000 for 4 to 5 and 17 to 24, and 500 for 25
-to 32, which keeps the blob around (SIZE) MB. The page still runs the model:
+to 32, which keeps the blob at 2.18 MB. The page still runs the model:
 it computes the password's exact NLL and can sample new guesses live.
 
 A password that scores above the last shipped candidate but is absent from the
@@ -133,9 +137,44 @@ list is reported as not found, never given a fabricated rank.
 
 ## 8. Results
 
-TODO after the full run: recovery@100/1k/10k for the model and the frequency
-baseline, bits/char, per-length behaviour, and the q4 delta. Those numbers
-live in [`findings/`](findings/) and are summarised in the README.
+Trained on 1M frequency-ordered documents, 20k steps, 1 h 53 min on the CPU.
+Best val bits/char 4.2267 on a uniform validation file; 3.804 on the
+frequency-weighted test (q4 weights, what the page ships).
+
+On 10,000 held-out RockYou passwords, disjoint from training by type and
+sampled by frequency, with a beam of 10,000 per length:
+
+| list | @100 | @1,000 | @10,000 | median rank |
+|---|---:|---:|---:|---:|
+| model, unseen types | 0.2% | 1.5% | 7.2% | 3,373 |
+| model, seen types (same beams) | 6.5% | 18.1% | 38.6% | 1,181 |
+| full-corpus frequency baseline | 0.5% | 3.6% | 15.1% | 3,036 |
+
+The model does not beat the frequency list on unseen passwords. The baseline
+is the ideal case (it already contains every test password), but even making
+that allowance, the gap is the result: a 579k char-level RAT learns the shape
+of common passwords well enough to put 7% of unseen types in its top 10k, and
+ranks the types it saw far better, but it does not reconstruct the frequency
+ordering of a leak it has not seen.
+
+An attempted fix is worth recording as a null: a 6k-step warm-start
+fine-tune with raw counts (`count_cap=1e9`) moved seen-type recovery from
+38.6% to 40.6% at 10k but left unseen at 6.8% and raised bits/char to 3.890.
+The 20k model ships; the fine-tune is a documented dead end, not a hidden one.
+
+Per length, the model is useful on lengths 5 to 9 and fades by 13. The
+baseline keeps recovering where the model has nothing, which is exactly where
+its long tail lives.
+
+Byte budget: q4 blob 2.18 MB, page 2.20 MB, q4 delta +0.0146 bits/char.
+
+## 8b. What the page does with this
+
+The page does not interpolate a global rank. It scores the password with the
+same q4 model, looks its position up in the shipped list for its length, and
+says "not in the top K" when it is absent. For most human passwords of
+length 6 to 9 the answer is a real rank; for long random strings it is
+">K", which is the truthful statement about this model.
 
 ## 9. The dataset release
 

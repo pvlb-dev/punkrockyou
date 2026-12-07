@@ -123,3 +123,33 @@ tidied version.
   4.2702 (screen at 2.5k: 4.2781). First checkpoint saved at step 1000.
 - The running job loaded the pre-weighting val file at startup; the recovery
   evaluation uses the new frequency-weighted test set.
+
+### Full run and the cap mistake
+
+- 20k steps finished in 6,769 s (1 h 53 min), best val bpc 4.2267 at step
+  19,000 on the uniform val file. The last 6k steps moved it by 0.001.
+- First real export: blob 2.18 MB, q4 delta +0.0146 bpc. Node parity 7/7,
+  pytest 30 passed, page 2.2 MB.
+- Then the rank check: `123456` came out as guess 76 of 10,000 at length 6,
+  and the held-out evaluation had the model behind the frequency baseline
+  (0.2% vs 0.5% at K=100, 1.5% vs 3.6% at K=1,000). The cause was our own
+  sampler cap, not the model: `min(count, 100)` gave every type with count >=
+  100 the same weight, so the top of the distribution was flattened.
+- Fix: warm-start from the 20k checkpoint and fine-tune with raw counts
+  (`count_cap: 1e9`) at 1e-4 for 6k steps. This is honest to document: the
+  first artifact was measured, the flaw was ours, and the correction is a
+  separate run.
+
+### Held-out result and the fine-tune null
+
+- 20k model, evaluated on the q4 weights: unseen types 0.2% @100, 1.5% @1k,
+  7.2% @10k (median 3,373); seen types 6.5% / 18.1% / 38.6% (median 1,181);
+  full-corpus frequency baseline 0.5% / 3.6% / 15.1% (median 3,036).
+  Test bits/char 3.804.
+- So the model loses the held-out test to a list that already contains the
+  answers, and wins on the types it saw. The gap is the finding, not a bug.
+- The raw-count fine-tune was tried anyway: step 500 gave seen 40.6% at 10k,
+  unseen 6.8%, bits/char 3.890. Strictly worse for the held-out metric, so
+  the 20k model ships and the fine-tune is reported as a null.
+- q4 export: blob 2.18 MB, fp32 3.803 vs q4 3.818 on val, delta +0.0146.
+  Node parity 7/7, pytest 30 passed, page 2.20 MB of 5 MB.
