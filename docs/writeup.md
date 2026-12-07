@@ -1,5 +1,7 @@
 # Build a password guesser in a browser tab with TARDITS
 
+![punkrockyou, the offline strength meter](assets/page.png)
+
 This is the long version of what the repository does: how a ~270k-parameter
 RAT (Recurrent Attention Transformer) from [TARDITS](https://git.pvlb.dev/ml-lab/tardits)
 was trained from scratch on a leaked password corpus with one CPU, exported to
@@ -77,15 +79,19 @@ passwords, sampled with weight `min(count, 100)`.
 
 ## 4. The model
 
-Level 1 (complex), 579,168 real parameters: 4 blocks, width 96, 8 heads of
-size 12, dropout 0.1, block 40. The vocabulary is 94 printable characters, 29
+Level 1 (complex), 573,024 real parameters: 4 blocks, width 96, 24 heads of
+size 4, dropout 0.1, block 40. The vocabulary is 94 printable characters, 29
 length tokens (`<L4>` to `<L32>`) and a PAD. `gamma` is projected onto the unit
 ball after every step (`gamma_max=1.0`), otherwise the recurrence can become a
 gain.
 
 The screen compared 4L/d96 against 5L/d64 at 2,500 steps: 4.2781 vs 4.2974 val
 bpc. The larger shape costs 1.75x per step and was worth it for the headline
-run; the export beam still fits in 368 MB of state at K=10,000.
+run. A second screen then held width and depth fixed and changed 8 heads of 12
+to 24 heads of 4: 3.9350 against 3.9436 on the weighted val at 2.5k, at 0.174
+against 0.34 s/step. The full 20k head-to-head ended 3.7882 against 3.8031 bpc,
+in 3,522 s against 6,769 s, so 24 heads is what ships. The state is three
+times smaller per block, which is where the speed comes from.
 
 Trained on `srvbtw` (the ThinkCentre M900), CPU only, 3 threads, AdamW at
 3e-4 with 5% warmup and a cosine decay. No rented compute.
@@ -129,7 +135,7 @@ the search costs one model step per candidate, not one per character. The page
 then reads the tested password's position in that list.
 
 K is 10,000 for lengths 6 to 16, 2,000 for 4 to 5 and 17 to 24, and 500 for 25
-to 32, which keeps the blob at 2.18 MB. The page still runs the model:
+to 32, which keeps the blob at 2.15 MB. The page still runs the model:
 it computes the password's exact NLL and can sample new guesses live.
 
 A password that scores above the last shipped candidate but is absent from the
@@ -137,17 +143,17 @@ list is reported as not found, never given a fabricated rank.
 
 ## 8. Results
 
-Trained on 1M frequency-ordered documents, 20k steps, 1 h 53 min on the CPU.
-Best val bits/char 4.2267 on a uniform validation file; 3.804 on the
-frequency-weighted test (q4 weights, what the page ships).
+Trained on 1M frequency-ordered documents, 20k steps, 59 min on the CPU.
+Best val bits/char 3.788 on the frequency-weighted validation (fp32); 3.794
+on the held-out test (q4 weights, what the page ships).
 
 On 10,000 held-out RockYou passwords, disjoint from training by type and
 sampled by frequency, with a beam of 10,000 per length:
 
 | list | @100 | @1,000 | @10,000 | median rank |
 |---|---:|---:|---:|---:|
-| model, unseen types | 0.2% | 1.5% | 7.2% | 3,373 |
-| model, seen types (same beams) | 6.5% | 18.1% | 38.6% | 1,181 |
+| model, unseen types | 0.3% | 1.6% | 7.2% | 3,265 |
+| model, seen types (same beams) | 6.5% | 18.9% | 39.5% | 1,118 |
 | full-corpus frequency baseline | 0.5% | 3.6% | 15.1% | 3,036 |
 
 The model does not beat the frequency list on unseen passwords. The baseline
@@ -158,15 +164,16 @@ ranks the types it saw far better, but it does not reconstruct the frequency
 ordering of a leak it has not seen.
 
 An attempted fix is worth recording as a null: a 6k-step warm-start
-fine-tune with raw counts (`count_cap=1e9`) moved seen-type recovery from
-38.6% to 40.6% at 10k but left unseen at 6.8% and raised bits/char to 3.890.
-The 20k model ships; the fine-tune is a documented dead end, not a hidden one.
+fine-tune with raw counts (`count_cap=1e9`) on the 8-head base moved seen-type
+recovery from 38.6% to 40.6% at 10k but left unseen at 6.8% and raised
+bits/char to 3.890. That fine-tune was not shipped; it is a documented dead
+end, not a hidden retry.
 
 Per length, the model is useful on lengths 5 to 9 and fades by 13. The
 baseline keeps recovering where the model has nothing, which is exactly where
 its long tail lives.
 
-Byte budget: q4 blob 2.18 MB, page 2.20 MB, q4 delta +0.0146 bits/char.
+Byte budget: q4 blob 2.15 MB, page 2.18 MB, q4 delta +0.0130 bits/char.
 
 ## 8b. What the page does with this
 

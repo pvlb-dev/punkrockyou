@@ -6,7 +6,7 @@ survives. Both run client-side, on one page under 5 MB, with no server call: the
 password never leaves the browser.
 
 The model is a **RAT** (Recurrent Attention Transformer) at level 1 (complex),
-579k parameters, trained from scratch on the CPU of the home server. The page
+573k parameters, trained from scratch on the CPU of the home server with **24 heads of size 4**, the shape that beat 8 heads of size 12 at 1.9x less compute. The page
 runs the same model to score your password, and the ranked guesses are a
 deterministic artifact shipped in the same blob.
 
@@ -27,6 +27,8 @@ python -m http.server 8000 -d web
 The first load fetches `web/static/model.bin` once; after that the ranking runs
 offline in a Web Worker.
 
+![The page ranking a demo password](docs/assets/page.png)
+
 ## Results
 
 On 10,000 held-out RockYou passwords (disjoint types, sampled by frequency),
@@ -34,16 +36,16 @@ beam top 10,000 per length:
 
 | list | @100 | @1,000 | @10,000 | median rank |
 |---|---:|---:|---:|---:|
-| model, unseen types | 0.2% | 1.5% | 7.2% | 3,373 |
-| model, seen types | 6.5% | 18.1% | 38.6% | 1,181 |
+| model, unseen types | 0.3% | 1.6% | 7.2% | 3,265 |
+| model, seen types | 6.5% | 18.9% | 39.5% | 1,118 |
 | full-corpus frequency baseline | 0.5% | 3.6% | 15.1% | 3,036 |
 
 The model generalizes to unseen types but loses to a frequency list that
 already contains the answers; it ranks the passwords it saw much better than
 unseen ones. That is the honest reading, and the full table is in
-[`docs/findings/2026-12-06-recovery.md`](docs/findings/2026-12-06-recovery.md).
-Model bits/char on the test: **3.804** (q4; fp32 is 3.803, delta +0.0146).
-Blob 2.18 MB, whole page 2.20 MB.
+[`docs/findings/2026-12-07-recovery.md`](docs/findings/2026-12-07-recovery.md).
+Model bits/char on the test: **3.794** (q4; fp32 is 3.788, delta +0.0130).
+Blob 2.15 MB, whole page 2.18 MB.
 
 ## Dataset
 
