@@ -45,6 +45,13 @@ unseen ones. That is the honest reading, and the full table is in
 Model bits/char on the test: **3.804** (q4; fp32 is 3.803, delta +0.0146).
 Blob 2.18 MB, whole page 2.20 MB.
 
+## Dataset
+
+The filtered train/val/test is published privately as
+[pavelburda/punkrockyou-filtered-passwords](https://www.kaggle.com/datasets/pavelburda/punkrockyou-filtered-passwords)
+(1M / 10k / 10k rows, password column only, sources and filters in the card).
+Making it public is an operator decision.
+
 ## Reproduce
 
 ```bash

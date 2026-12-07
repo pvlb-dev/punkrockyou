@@ -1,5 +1,9 @@
 # punkrockyou filtered password set
 
+Published as a **private** Kaggle dataset:
+[pavelburda/punkrockyou-filtered-passwords](https://www.kaggle.com/datasets/pavelburda/punkrockyou-filtered-passwords)
+(version 1, ready; making it public is the operator's call).
+
 A filtered, deduplicated password list derived from **RockYou 2009**, split by a
 hash of the password into train / validation / test. It is the exact corpus the
 little RAT in this repository was trained on. Passwords only: no usernames,
