@@ -155,3 +155,17 @@ tidied version.
   20k model ships and the fine-tune is reported as a null.
 - q4 export: blob 2.18 MB, fp32 3.803 vs q4 3.818 on val, delta +0.0146.
   Node parity 7/7, pytest 30 passed, page 2.20 MB of 5 MB.
+
+### 24 heads vs 8 heads
+
+- The operator asked for a comparison run with 24 heads instead of 8 at the
+  same width/depth. Screen at 2.5k steps on the same weighted val:
+  8h 3.9436 (0.34 s/step), 24h 3.9350 (0.174 s/step).
+- Full 20k run: 573,024 params, best val bpc 3.7911, 3,522 s (the 8h run:
+  579,168, 3.8031 on the same file, 6,769 s). 24 heads wins by 0.012 bpc and
+  is 1.92x faster: the state is 3x smaller per block.
+- Held-out (q4, K=10k): unseen 0.3% / 1.6% / 7.2% (8h: 0.2 / 1.5 / 7.2), seen
+  6.5% / 18.9% / 39.5% (8h: 6.5 / 18.1 / 38.6), test bpc 3.794 (8h: 3.804),
+  beam 124 s (8h: 227 s).
+- Strict but small improvement. The shipped blob stays the 8-head model until
+  the operator says to swap; the config and report are committed.
