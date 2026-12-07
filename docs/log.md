@@ -148,8 +148,10 @@ tidied version.
   Test bits/char 3.804.
 - So the model loses the held-out test to a list that already contains the
   answers, and wins on the types it saw. The gap is the finding, not a bug.
-- The raw-count fine-tune was tried anyway: step 500 gave seen 40.6% at 10k,
-  unseen 6.8%, bits/char 3.890. Strictly worse for the held-out metric, so
-  the 20k model ships and the fine-tune is reported as a null.
+- The raw-count fine-tune was tried anyway and ran the full 6k steps (2,227 s):
+  best val bpc 3.8974 at step 500, never better after that, against 3.844 for
+  the base model on the same weighted val. Step 500 gave seen 40.6% at 10k,
+  unseen 6.8%, bits/char 3.890. Strictly worse for the held-out metric, so the
+  20k model ships and the fine-tune is reported as a null.
 - q4 export: blob 2.18 MB, fp32 3.803 vs q4 3.818 on val, delta +0.0146.
   Node parity 7/7, pytest 30 passed, page 2.20 MB of 5 MB.
