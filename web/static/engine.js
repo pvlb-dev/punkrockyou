@@ -45,6 +45,7 @@ export class RatEngine {
     this.candidates = header.candidates;
     this.candIndex = new Map();
     for (const rec of header.candidates.lengths) this.candIndex.set(rec.L, rec);
+    this.decoder = new TextDecoder("ascii");
   }
 
   static fromArrayBuffer(buffer) {
@@ -263,6 +264,22 @@ export class RatEngine {
   candidateCount(length) {
     const rec = this.candIndex.get(length);
     return rec ? rec.k : 0;
+  }
+
+  candidateAt(length, index) {
+    const rec = this.candIndex.get(length);
+    if (!rec || index < 0 || index >= rec.k) return null;
+    const base = this.payloadStart + this.candidates.offset + rec.offset + 4;
+    const start = base + index * length;
+    return this.decoder.decode(new Uint8Array(this.buffer, start, length));
+  }
+
+  dumbest(length, count = 12, offset = 0) {
+    const rec = this.candIndex.get(length);
+    const k = rec ? rec.k : 0;
+    const out = [];
+    for (let i = offset; i < Math.min(offset + count, k); i++) out.push(this.candidateAt(length, i));
+    return out;
   }
 
   rank(password) {

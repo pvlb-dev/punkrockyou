@@ -53,6 +53,18 @@ test("every shipped top candidate ranks first", () => {
   }
 });
 
+test("the dumb list is readable and starts at rank 1", () => {
+  const top = golden.top["8"];
+  const list = engine.dumbest(8, 3);
+  assert.equal(list.length, 3);
+  assert.equal(list[0], top);
+  for (const entry of list) assert.equal(entry.length, 8);
+  assert.equal(engine.candidateAt(8, 0), top);
+  assert.equal(engine.candidateAt(8, -1), null);
+  assert.equal(engine.candidateAt(8, engine.candidateCount(8)), null);
+  assert.equal(engine.candidateCount(8), 10000);
+});
+
 test("unknown passwords are reported as not found, never given a fake rank", () => {
   const result = engine.rank("zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz");
   assert.equal(result.found, false);

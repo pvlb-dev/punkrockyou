@@ -175,7 +175,21 @@ its long tail lives.
 
 Byte budget: q4 blob 2.15 MB, page 2.18 MB, q4 delta +0.0130 bits/char.
 
-## 8b. What the page does with this
+## 8b. Framing: a dumbness meter, not a safety meter
+
+The first page called the rank a strength score. It is not one. The model lists
+`kevin` at #40 of 2,000 at length 5 and never lists `k3vin` or `k3v1n`, because
+leetspeak is a rule, not a character transition. A real attacker tries those
+first. So the shipped page is framed as **how dumb is your password**, and
+"not in the dumb list" comes with the sentence that it means nothing stronger
+than "this model does not list it".
+
+The same choice made the second half of the page obvious: if the model's
+top-K lists are the dumbest guesses, show them. The generator panel reads the
+shipped lists directly (`engine.dumbest`) instead of sampling, so the numbers
+and the strings agree, and the same blob serves both halves.
+
+## 8c. What the page does with this
 
 The page does not interpolate a global rank. It scores the password with the
 same q4 model, looks its position up in the shipped list for its length, and

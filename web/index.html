@@ -8,17 +8,18 @@
       content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
-    <title>punkrockyou - how many guesses does your password survive?</title>
+    <title>punkrockyou - how dumb is your password?</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./static/style.css" />
   </head>
   <body>
     <header>
       <p class="kicker">pun<span>k</span>rockyou</p>
-      <h1>How many guesses does your password survive?</h1>
+      <h1>How dumb is your password?</h1>
       <p class="lede">
-        A 573k-parameter RAT, trained from scratch on a leaked password corpus, ranks
-        your password against its own top guesses. Everything runs in this tab.
+        A 573k RAT trained from scratch on a leaked password corpus ranks your password
+        against the dumbest guesses it knows. It also generates those guesses, live.
+        Everything runs in this tab.
       </p>
     </header>
 
@@ -38,7 +39,7 @@
             placeholder="4 to 32 printable ASCII characters"
             aria-describedby="status"
           />
-          <button id="go" type="submit">Measure</button>
+          <button id="go" type="submit">Check dumbness</button>
         </div>
         <p id="status" class="status" aria-live="polite">loading the model blob...</p>
         <p class="privacy-line">
@@ -48,54 +49,60 @@
       </form>
 
       <section id="result" class="result" aria-live="polite">
-        <p class="placeholder">The result appears here.</p>
+        <p class="placeholder">The ranking appears here.</p>
       </section>
 
       <section class="sample">
-        <h2>Watch the model guess</h2>
+        <h2>The dumb password generator</h2>
         <p>
-          The same weights that rank your password can generate candidates live. Pick a
-          length and sample ten guesses from its distribution.
+          The model's most probable guesses at a length, best first. This is what it
+          thinks people actually use, and it is not flattering.
         </p>
         <div class="row">
-          <label for="guess-length" class="inline">length</label>
-          <select id="guess-length">
-            <option>6</option>
-            <option selected>8</option>
-            <option>10</option>
-            <option>12</option>
-            <option>16</option>
+          <label for="dumb-length" class="inline">length</label>
+          <select id="dumb-length" aria-label="password length">
+            <option>4</option><option>5</option><option>6</option><option>7</option>
+            <option selected>8</option><option>9</option><option>10</option>
+            <option>11</option><option>12</option><option>13</option><option>14</option>
+            <option>15</option><option>16</option><option>17</option><option>18</option>
+            <option>19</option><option>20</option><option>21</option><option>22</option>
+            <option>23</option><option>24</option><option>25</option><option>26</option>
+            <option>27</option><option>28</option><option>29</option><option>30</option>
+            <option>31</option><option>32</option>
           </select>
-          <button id="generate" type="button">Sample guesses</button>
+          <button id="dumb-go" type="button">Show dumbest</button>
+          <button id="dumb-more" type="button" class="ghost">More</button>
         </div>
-        <p id="guesses" class="guesses">(nothing sampled yet)</p>
+        <p id="dumb-caption" class="caption">asking the model...</p>
+        <div id="dumb-list" class="chips" aria-live="polite"></div>
       </section>
 
       <section class="how">
         <h2>What this measures</h2>
         <p>
-          The model was trained on <span id="dataset-note">a filtered RockYou-style corpus</span>,
-          one password per document, with a learned length token in front. For every
-          length it has a ranked list of its top guesses. Your password's position in
-          that list is its rank: guess number one is the first thing the model tries.
+          For every length the model has a ranked list of its top guesses. Your
+          password's position in that list is its <em>dumbness</em>: guess number one
+          is the first thing this model tries.
         </p>
         <p>
-          The time estimates assume a rank is reached at a fixed guess rate. They are
-          a rough scale, not a promise. The model is tiny and char-level; a real
-          attacker has better tools.
+          It is not a security rating. The model is a char-level RAT trained on one
+          2009 leak; it has no mangling rules. It ranks <code>kevin</code> at #40, and
+          that is fair, but it misses <code>k3vin</code> and <code>k3v1n</code>
+          completely. A real attacker would try those. "Not in the dumb list" means
+          this model does not list it, nothing stronger.
         </p>
         <p>
-          This is a defensive demonstration. Do not reuse a password because a toy model
-          fails to guess it.
+          This is a defensive toy for looking at what a tiny model learned from a leak.
+          Do not reuse a password because a toy fails to guess it.
         </p>
       </section>
     </main>
 
     <footer>
       <p>
-        TARDITS RAT, level 1, CPU-trained on srvbtw. q4 weights and the ranked guesses
-        are one binary blob; the page has no build step and no network dependency after
-        the first load.
+        TARDITS RAT, level 1, 24 heads, CPU-trained on srvbtw. q4 weights and the
+        ranked guesses are one binary blob; the page has no build step and no network
+        dependency after the first load.
       </p>
     </footer>
 
