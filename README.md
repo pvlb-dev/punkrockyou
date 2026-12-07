@@ -1,14 +1,20 @@
 # punkrockyou
 
 A tiny **TARDITS** model that guesses passwords in the style of a leaked corpus,
-and a browser tool that tells you how many of those guesses your password
-survives. Both run client-side, on one page under 5 MB, with no server call: the
-password never leaves the browser.
+and a browser page that ranks your password against its dumbest guesses and
+generates them on demand. Both run client-side, on one page under 5 MB, with no
+server call: the password never leaves the browser.
 
 The model is a **RAT** (Recurrent Attention Transformer) at level 1 (complex),
-573k parameters, trained from scratch on the CPU of the home server with **24 heads of size 4**, the shape that beat 8 heads of size 12 at 1.9x less compute. The page
-runs the same model to score your password, and the ranked guesses are a
-deterministic artifact shipped in the same blob.
+573k parameters, trained from scratch on the CPU of the home server with **24
+heads of size 4**, the shape that beat 8 heads of size 12 at 1.9x less compute.
+The page runs the same model to score your password, and the ranked guesses are
+a deterministic artifact shipped in the same blob.
+
+The framing is a **dumbness meter**, not a safety rating. The model misses
+leetspeak (`k3vin`, `k3v1n`) and any mangling rule; "not in the dumb list" only
+means this model does not list it. The page says so, and the findings show the
+gap.
 
 - Findings and evidence: [`docs/index.md`](docs/index.md)
 - The work log this repo was reconstructed from: [`docs/log.md`](docs/log.md)
@@ -27,7 +33,7 @@ python -m http.server 8000 -d web
 The first load fetches `web/static/model.bin` once; after that the ranking runs
 offline in a Web Worker.
 
-![The page ranking a demo password](docs/assets/page.png)
+![The dumb meter ranking a demo password](docs/assets/page.png)
 
 ## Results
 

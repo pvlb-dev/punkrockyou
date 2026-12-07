@@ -1,8 +1,8 @@
-# punkrockyou web toy
+# punkrockyou web toy - dumb password meter + generator
 
 One page, one binary blob, no server call. The page runs a level-1 TARDITS RAT
-in a Web Worker, scores the tested password, and looks its position up in the
-model's shipped top guesses.
+in a Web Worker, ranks a password against the model's dumbest guesses, and
+generates those guesses on demand.
 
 ## Run
 
@@ -19,8 +19,8 @@ origin. The first load fetches the blob once; after that the page is offline.
 | file | role |
 |---|---|
 | `index.html` | the page, CSP, and copy (privacy statement included) |
-| `static/engine.js` | q4 blob reader + the complex RAT step + NLL + sampler |
-| `static/worker.js` | loads the one blob, answers `check` and `guesses` |
+| `static/engine.js` | q4 blob reader + the complex RAT step + NLL + sampler + candidate access |
+| `static/worker.js` | loads the one blob, answers `check`, `dumb` and `sample` |
 | `static/app.js` | form, rank lookup result, time estimates, demo mode |
 | `static/style.css` | dark, responsive, no external assets |
 | `static/model.bin` | q4 weights + ranked guesses, exported by `export/export_blob.py` |
@@ -34,8 +34,19 @@ node scripts/check_page_size.mjs
 node scripts/no_network_check.mjs
 ```
 
+The "dumb password generator" reads the shipped candidate list directly
+(`engine.dumbest(length, count, offset)`): those are the model's most probable
+guesses at that length, ranked. The meter uses the same list plus a live NLL
+score of the tested password.
+
 `?demo=1` prefills a public demo password (`123456`) and runs it. It exists for
 screenshots and does not touch a real password.
+
+## It is not a safety rating
+
+"Not in the dumb list" means this model does not list the string. The model has
+no mangling rules: it ranks `kevin` at #40 but never lists `k3vin` or `k3v1n`,
+which any rule-based attacker would try. The page says that out loud.
 
 ## Privacy
 

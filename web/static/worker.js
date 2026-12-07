@@ -48,9 +48,22 @@ self.onmessage = async (event) => {
         capacity: rank.k,
         found: rank.found,
       });
-    } else if (type === "guesses") {
+    } else if (type === "dumb") {
+      const offset = Math.max(0, Number(event.data.offset) || 0);
+      const n = Math.min(50, Math.max(1, Number(event.data.count) || 12));
+      const guesses = engine.dumbest(length, n, offset);
+      self.postMessage({
+        id,
+        type: "dumb",
+        ok: true,
+        length,
+        offset,
+        guesses,
+        capacity: engine.candidateCount(length),
+      });
+    } else if (type === "sample") {
       const guesses = engine.generate(length, count || 8, seed || 1);
-      self.postMessage({ id, type: "guesses", ok: true, guesses, length });
+      self.postMessage({ id, type: "sample", ok: true, guesses, length });
     } else if (type === "warm") {
       self.postMessage({ id, type: "warm", ok: true });
     }

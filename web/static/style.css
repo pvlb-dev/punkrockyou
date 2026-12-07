@@ -142,6 +142,47 @@ button:disabled {
   cursor: progress;
 }
 
+button.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.caption {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.8rem 0 0.5rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.3rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--accent-2);
+  word-break: break-all;
+}
+
+.chip b {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.how code {
+  font-family: var(--mono);
+  color: var(--accent-2);
+  font-size: 0.9em;
+}
+
 select {
   flex: 0 0 5rem;
 }
@@ -177,7 +218,11 @@ select {
   color: var(--warn);
 }
 
-.result.strong .headline {
+.result.worst .headline {
+  color: var(--accent);
+}
+
+.result.bad .headline {
   color: var(--good);
 }
 
