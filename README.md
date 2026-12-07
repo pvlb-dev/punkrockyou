@@ -1,32 +1,77 @@
-# <project>
+# punkrockyou
 
-One paragraph: what this is, who it is for, and what "working" means.
+A tiny **TARDITS** model that guesses passwords in the style of a leaked corpus,
+and a browser tool that tells you how many of those guesses your password
+survives. Both run client-side, on one page under 5 MB, with no server call: the
+password never leaves the browser.
 
-The agent contract is [`AGENTS.md`](AGENTS.md). The detail lives in `AGENTS.d/`,
-a separate private repo that is deliberately not part of this one.
+The model is a **RAT** (Recurrent Attention Transformer) at level 1 (complex),
+579k parameters, trained from scratch on the CPU of the home server. The page
+runs the same model to score your password, and the ranked guesses are a
+deterministic artifact shipped in the same blob.
 
-## First five minutes in a new project
+- Findings and evidence: [`docs/index.md`](docs/index.md)
+- The work log this repo was reconstructed from: [`docs/log.md`](docs/log.md)
+- The walkthrough / blog draft: [`docs/writeup.md`](docs/writeup.md)
+- Dataset card: [`docs/dataset-card.md`](docs/dataset-card.md)
+- The agent contract is [`AGENTS.md`](AGENTS.md); detail lives in `AGENTS.d/`,
+  a separate private repo that is deliberately not part of this one.
 
-This repo is a **template**. Create the project repo from it, then:
+## Run the page
 
 ```bash
-git clone git@git.pvlb.dev:<org>/<project>.git
-cd <project>
-git remote set-url origin git@git.pvlb.dev:<org>/<project>.git
-
-# AGENTS.d/ ships tracked so the clone has the auth instructions.
-# Untrack it, keep the files, and let git ignore the directory from now on.
-git rm -r --cached -q AGENTS.d
-printf 'AGENTS.d/
-' >> .gitignore
-
-git clone git@git.pvlb.dev:agentic/<project> AGENTS.d   # when the knowledge repo exists
-git branch -m master                                   # if the clone came up as main
+python -m http.server 8000 -d web
+# open http://127.0.0.1:8000
 ```
 
-Then fill the table at the top of `AGENTS.md`, write the first paragraph below,
-apply the labels with `gitea_label_bootstrap {owner, repo, confirm: true}` and
-open the first issue.
+The first load fetches `web/static/model.bin` once; after that the ranking runs
+offline in a Web Worker.
 
-**Done means:** `git push` works, `git status` does not list `AGENTS.d/`, and the
-first issue is labelled. Not before.
+## Results
+
+On 10,000 held-out RockYou passwords (disjoint types, sampled by frequency),
+beam top 10,000 per length:
+
+| list | @100 | @1,000 | @10,000 | median rank |
+|---|---:|---:|---:|---:|
+| model, unseen types | 0.2% | 1.5% | 7.2% | 3,373 |
+| model, seen types | 6.5% | 18.1% | 38.6% | 1,181 |
+| full-corpus frequency baseline | 0.5% | 3.6% | 15.1% | 3,036 |
+
+The model generalizes to unseen types but loses to a frequency list that
+already contains the answers; it ranks the passwords it saw much better than
+unseen ones. That is the honest reading, and the full table is in
+[`docs/findings/2026-12-06-recovery.md`](docs/findings/2026-12-06-recovery.md).
+Model bits/char on the test: **3.804** (q4; fp32 is 3.803, delta +0.0146).
+Blob 2.18 MB, whole page 2.20 MB.
+
+## Reproduce
+
+```bash
+uv sync --extra train
+uv run python -m data.build                 # pinned sources, filters, splits
+uv run python -m train.train -c train/config.yaml
+uv run python -m train.eval --checkpoint runs/rat-96x4/best.pt --k 10000
+uv run python -m export.export_blob --checkpoint runs/rat-96x4/best.pt
+node --test web/tests/                      # engine parity and rank edges
+```
+
+Data builds are checked against `data/sources.json`; a changed source hash
+stops the pipeline.
+
+## Layout
+
+| path | contents |
+|---|---|
+| `data/` | pinned sources, filter, split, manifest |
+| `train/` | model config, document trainer, held-out evaluation |
+| `export/` | q4 quantiser, beam search, blob writer |
+| `web/` | the self-contained page, the blob, engine tests |
+| `docs/` | log, walkthrough, dataset card, findings |
+| `dataset/` | release builder and metadata template |
+| `scripts/` | page-size and privacy guards |
+
+## License
+
+Apache-2.0 for the code; the derived password list keeps the terms of its
+sources (see [`docs/dataset-card.md`](docs/dataset-card.md)).

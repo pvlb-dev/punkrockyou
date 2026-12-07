@@ -1,0 +1,30 @@
+device: auto
+seed: 1337
+threads: 3
+
+model:
+  arch: rat
+  level: 1
+  block_size: 40
+  n_head: 8
+  n_embd: 64
+  n_layer: 5
+  dropout: 0.1
+
+trainer:
+  batch_size: 128
+  max_iters: 20000
+  learning_rate: 3.0e-4
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  grad_clip: 1.0
+  gamma_max: 1.0
+  eval_interval: 1000
+  eval_batches: 12
+  checkpoint_dir: runs/rat-64x5
+
+data:
+  train: data/build/freq.tsv
+  val: data/build/val.txt
+  max_docs: 1000000
+  count_cap: 100

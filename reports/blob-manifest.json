@@ -1,0 +1,1133 @@
+{
+  "blob": {
+    "path": "web/static/model.bin",
+    "bytes": 2177752,
+    "sha256": "92bbd80ad882ade0782efe3d16e7b1a3454a9a5d5757316bd43ace05e34dc583"
+  },
+  "checkpoint": "runs/rat-96x4/best.pt",
+  "params": 579168,
+  "tensors": [
+    {
+      "name": "embed",
+      "kind": "complex",
+      "dtype": "f32",
+      "shape": [
+        124,
+        192
+      ],
+      "offset": 0,
+      "nbytes": 95232
+    },
+    {
+      "name": "b0.q.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 95232,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 104448,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b0.q.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 106752,
+      "nbytes": 768
+    },
+    {
+      "name": "b0.k.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 107520,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 116736,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b0.k.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 119040,
+      "nbytes": 768
+    },
+    {
+      "name": "b0.v.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 119808,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 129024,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b0.v.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 131328,
+      "nbytes": 768
+    },
+    {
+      "name": "b0.o.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 132096,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 141312,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b0.o.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 143616,
+      "nbytes": 768
+    },
+    {
+      "name": "b0.w1.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 144384,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 153600,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b0.w1.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 155904,
+      "nbytes": 768
+    },
+    {
+      "name": "b0.w2.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 156672,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 165888,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b0.w2.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 168192,
+      "nbytes": 768
+    },
+    {
+      "name": "b0.w3.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 168960,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 178176,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b0.w3.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 180480,
+      "nbytes": 768
+    },
+    {
+      "name": "b0.gamma",
+      "kind": "gamma",
+      "dtype": "f32",
+      "shape": [
+        2304
+      ],
+      "offset": 181248,
+      "nbytes": 9216
+    },
+    {
+      "name": "b0.ln1",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 190464,
+      "nbytes": 384
+    },
+    {
+      "name": "b0.ln2",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 190848,
+      "nbytes": 384
+    },
+    {
+      "name": "b1.q.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 191232,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 200448,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b1.q.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 202752,
+      "nbytes": 768
+    },
+    {
+      "name": "b1.k.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 203520,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 212736,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b1.k.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 215040,
+      "nbytes": 768
+    },
+    {
+      "name": "b1.v.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 215808,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 225024,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b1.v.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 227328,
+      "nbytes": 768
+    },
+    {
+      "name": "b1.o.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 228096,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 237312,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b1.o.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 239616,
+      "nbytes": 768
+    },
+    {
+      "name": "b1.w1.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 240384,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 249600,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b1.w1.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 251904,
+      "nbytes": 768
+    },
+    {
+      "name": "b1.w2.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 252672,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 261888,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b1.w2.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 264192,
+      "nbytes": 768
+    },
+    {
+      "name": "b1.w3.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 264960,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 274176,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b1.w3.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 276480,
+      "nbytes": 768
+    },
+    {
+      "name": "b1.gamma",
+      "kind": "gamma",
+      "dtype": "f32",
+      "shape": [
+        2304
+      ],
+      "offset": 277248,
+      "nbytes": 9216
+    },
+    {
+      "name": "b1.ln1",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 286464,
+      "nbytes": 384
+    },
+    {
+      "name": "b1.ln2",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 286848,
+      "nbytes": 384
+    },
+    {
+      "name": "b2.q.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 287232,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 296448,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b2.q.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 298752,
+      "nbytes": 768
+    },
+    {
+      "name": "b2.k.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 299520,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 308736,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b2.k.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 311040,
+      "nbytes": 768
+    },
+    {
+      "name": "b2.v.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 311808,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 321024,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b2.v.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 323328,
+      "nbytes": 768
+    },
+    {
+      "name": "b2.o.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 324096,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 333312,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b2.o.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 335616,
+      "nbytes": 768
+    },
+    {
+      "name": "b2.w1.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 336384,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 345600,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b2.w1.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 347904,
+      "nbytes": 768
+    },
+    {
+      "name": "b2.w2.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 348672,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 357888,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b2.w2.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 360192,
+      "nbytes": 768
+    },
+    {
+      "name": "b2.w3.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 360960,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 370176,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b2.w3.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 372480,
+      "nbytes": 768
+    },
+    {
+      "name": "b2.gamma",
+      "kind": "gamma",
+      "dtype": "f32",
+      "shape": [
+        2304
+      ],
+      "offset": 373248,
+      "nbytes": 9216
+    },
+    {
+      "name": "b2.ln1",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 382464,
+      "nbytes": 384
+    },
+    {
+      "name": "b2.ln2",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 382848,
+      "nbytes": 384
+    },
+    {
+      "name": "b3.q.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 383232,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 392448,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b3.q.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 394752,
+      "nbytes": 768
+    },
+    {
+      "name": "b3.k.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 395520,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 404736,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b3.k.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 407040,
+      "nbytes": 768
+    },
+    {
+      "name": "b3.v.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 407808,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 417024,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b3.v.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 419328,
+      "nbytes": 768
+    },
+    {
+      "name": "b3.o.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 420096,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 429312,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b3.o.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 431616,
+      "nbytes": 768
+    },
+    {
+      "name": "b3.w1.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 432384,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 441600,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b3.w1.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 443904,
+      "nbytes": 768
+    },
+    {
+      "name": "b3.w2.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 444672,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 453888,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b3.w2.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 456192,
+      "nbytes": 768
+    },
+    {
+      "name": "b3.w3.w",
+      "kind": "complex_matrix",
+      "dtype": "q4",
+      "shape": [
+        96,
+        192
+      ],
+      "offset": 456960,
+      "nbytes": 9216,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 466176,
+      "scales_nbytes": 2304
+    },
+    {
+      "name": "b3.w3.b",
+      "kind": "complex_vector",
+      "dtype": "f32",
+      "shape": [
+        96,
+        2
+      ],
+      "offset": 468480,
+      "nbytes": 768
+    },
+    {
+      "name": "b3.gamma",
+      "kind": "gamma",
+      "dtype": "f32",
+      "shape": [
+        2304
+      ],
+      "offset": 469248,
+      "nbytes": 9216
+    },
+    {
+      "name": "b3.ln1",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 478464,
+      "nbytes": 384
+    },
+    {
+      "name": "b3.ln2",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 478848,
+      "nbytes": 384
+    },
+    {
+      "name": "ln_f",
+      "kind": "real",
+      "dtype": "f32",
+      "shape": [
+        96
+      ],
+      "offset": 479232,
+      "nbytes": 384
+    },
+    {
+      "name": "lm_head",
+      "kind": "real_matrix",
+      "dtype": "q4",
+      "shape": [
+        124,
+        192
+      ],
+      "offset": 479616,
+      "nbytes": 11904,
+      "group": 32,
+      "pad": 0,
+      "scales_offset": 491520,
+      "scales_nbytes": 2976
+    }
+  ],
+  "candidates": [
+    {
+      "L": 4,
+      "k": 2000,
+      "offset": 0,
+      "bytes": 8000,
+      "logp_first": -5.065682411193848,
+      "logp_last": -9.321441650390625
+    },
+    {
+      "L": 5,
+      "k": 2000,
+      "offset": 8004,
+      "bytes": 10000,
+      "logp_first": -6.672768592834473,
+      "logp_last": -9.919951438903809
+    },
+    {
+      "L": 6,
+      "k": 10000,
+      "offset": 18008,
+      "bytes": 60000,
+      "logp_first": -8.290521621704102,
+      "logp_last": -11.270315170288086
+    },
+    {
+      "L": 7,
+      "k": 10000,
+      "offset": 78012,
+      "bytes": 70000,
+      "logp_first": -7.541653633117676,
+      "logp_last": -11.710689544677734
+    },
+    {
+      "L": 8,
+      "k": 10000,
+      "offset": 148016,
+      "bytes": 80000,
+      "logp_first": -7.083735466003418,
+      "logp_last": -11.735236167907715
+    },
+    {
+      "L": 9,
+      "k": 10000,
+      "offset": 228020,
+      "bytes": 90000,
+      "logp_first": -7.241323947906494,
+      "logp_last": -12.278972625732422
+    },
+    {
+      "L": 10,
+      "k": 10000,
+      "offset": 318024,
+      "bytes": 100000,
+      "logp_first": -6.976003170013428,
+      "logp_last": -12.599100112915039
+    },
+    {
+      "L": 11,
+      "k": 10000,
+      "offset": 418028,
+      "bytes": 110000,
+      "logp_first": -6.670771598815918,
+      "logp_last": -13.146005630493164
+    },
+    {
+      "L": 12,
+      "k": 10000,
+      "offset": 528032,
+      "bytes": 120000,
+      "logp_first": -8.085027694702148,
+      "logp_last": -13.71357536315918
+    },
+    {
+      "L": 13,
+      "k": 10000,
+      "offset": 648036,
+      "bytes": 130000,
+      "logp_first": -7.901854038238525,
+      "logp_last": -14.270303726196289
+    },
+    {
+      "L": 14,
+      "k": 10000,
+      "offset": 778040,
+      "bytes": 140000,
+      "logp_first": -8.455708503723145,
+      "logp_last": -14.809649467468262
+    },
+    {
+      "L": 15,
+      "k": 10000,
+      "offset": 918044,
+      "bytes": 150000,
+      "logp_first": -9.139679908752441,
+      "logp_last": -15.416336059570312
+    },
+    {
+      "L": 16,
+      "k": 10000,
+      "offset": 1068048,
+      "bytes": 160000,
+      "logp_first": -8.91199016571045,
+      "logp_last": -15.837306022644043
+    },
+    {
+      "L": 17,
+      "k": 2000,
+      "offset": 1228052,
+      "bytes": 34000,
+      "logp_first": -8.267867088317871,
+      "logp_last": -15.355829238891602
+    },
+    {
+      "L": 18,
+      "k": 2000,
+      "offset": 1262056,
+      "bytes": 36000,
+      "logp_first": -9.896047592163086,
+      "logp_last": -15.796976089477539
+    },
+    {
+      "L": 19,
+      "k": 2000,
+      "offset": 1298060,
+      "bytes": 38000,
+      "logp_first": -9.020978927612305,
+      "logp_last": -16.480188369750977
+    },
+    {
+      "L": 20,
+      "k": 2000,
+      "offset": 1336064,
+      "bytes": 40000,
+      "logp_first": -10.750794410705566,
+      "logp_last": -17.21416473388672
+    },
+    {
+      "L": 21,
+      "k": 2000,
+      "offset": 1376068,
+      "bytes": 42000,
+      "logp_first": -9.744799613952637,
+      "logp_last": -17.749391555786133
+    },
+    {
+      "L": 22,
+      "k": 2000,
+      "offset": 1418072,
+      "bytes": 44000,
+      "logp_first": -6.966830730438232,
+      "logp_last": -16.296615600585938
+    },
+    {
+      "L": 23,
+      "k": 2000,
+      "offset": 1462076,
+      "bytes": 46000,
+      "logp_first": -12.364476203918457,
+      "logp_last": -18.60335922241211
+    },
+    {
+      "L": 24,
+      "k": 2000,
+      "offset": 1508080,
+      "bytes": 48000,
+      "logp_first": -8.143045425415039,
+      "logp_last": -17.672103881835938
+    },
+    {
+      "L": 25,
+      "k": 500,
+      "offset": 1556084,
+      "bytes": 12500,
+      "logp_first": -14.969988822937012,
+      "logp_last": -19.433046340942383
+    },
+    {
+      "L": 26,
+      "k": 500,
+      "offset": 1568588,
+      "bytes": 13000,
+      "logp_first": -12.50128173828125,
+      "logp_last": -18.726150512695312
+    },
+    {
+      "L": 27,
+      "k": 500,
+      "offset": 1581592,
+      "bytes": 13500,
+      "logp_first": -10.7441987991333,
+      "logp_last": -18.834697723388672
+    },
+    {
+      "L": 28,
+      "k": 500,
+      "offset": 1595096,
+      "bytes": 14000,
+      "logp_first": -16.837444305419922,
+      "logp_last": -21.577722549438477
+    },
+    {
+      "L": 29,
+      "k": 500,
+      "offset": 1609100,
+      "bytes": 14500,
+      "logp_first": -16.0578670501709,
+      "logp_last": -20.761539459228516
+    },
+    {
+      "L": 30,
+      "k": 500,
+      "offset": 1623604,
+      "bytes": 15000,
+      "logp_first": -16.605052947998047,
+      "logp_last": -22.307170867919922
+    },
+    {
+      "L": 31,
+      "k": 500,
+      "offset": 1638608,
+      "bytes": 15500,
+      "logp_first": -16.252281188964844,
+      "logp_last": -21.97555923461914
+    },
+    {
+      "L": 32,
+      "k": 500,
+      "offset": 1654112,
+      "bytes": 16000,
+      "logp_first": -17.09990692138672,
+      "logp_last": -22.836376190185547
+    }
+  ],
+  "val_bpc_f32": 3.803064212724231,
+  "val_bpc_q4": 3.817693856961762,
+  "val_bpc_delta": 0.014629644237530659,
+  "golden": "web/static/golden.json"
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>punkrockyou - how many guesses does your password survive?</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./static/style.css" />
+  </head>
+  <body>
+    <header>
+      <p class="kicker">pun<span>k</span>rockyou</p>
+      <h1>How many guesses does your password survive?</h1>
+      <p class="lede">
+        A 579k-parameter RAT, trained from scratch on a leaked password corpus, ranks
+        your password against its own top guesses. Everything runs in this tab.
+      </p>
+    </header>
+
+    <main>
+      <form id="check" autocomplete="off">
+        <label for="password">Your password</label>
+        <div class="row">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            inputmode="text"
+            spellcheck="false"
+            autocapitalize="off"
+            autocorrect="off"
+            autocomplete="off"
+            placeholder="4 to 32 printable ASCII characters"
+            aria-describedby="status"
+          />
+          <button id="go" type="submit">Measure</button>
+        </div>
+        <p id="status" class="status" aria-live="polite">loading the model blob...</p>
+        <p class="privacy-line">
+          Your password is scored inside this browser tab and is never sent anywhere.
+          There is no server call and no analytics.
+        </p>
+      </form>
+
+      <section id="result" class="result" aria-live="polite">
+        <p class="placeholder">The result appears here.</p>
+      </section>
+
+      <section class="sample">
+        <h2>Watch the model guess</h2>
+        <p>
+          The same weights that rank your password can generate candidates live. Pick a
+          length and sample ten guesses from its distribution.
+        </p>
+        <div class="row">
+          <label for="guess-length" class="inline">length</label>
+          <select id="guess-length">
+            <option>6</option>
+            <option selected>8</option>
+            <option>10</option>
+            <option>12</option>
+            <option>16</option>
+          </select>
+          <button id="generate" type="button">Sample guesses</button>
+        </div>
+        <p id="guesses" class="guesses">(nothing sampled yet)</p>
+      </section>
+
+      <section class="how">
+        <h2>What this measures</h2>
+        <p>
+          The model was trained on <span id="dataset-note">a filtered RockYou-style corpus</span>,
+          one password per document, with a learned length token in front. For every
+          length it has a ranked list of its top guesses. Your password's position in
+          that list is its rank: guess number one is the first thing the model tries.
+        </p>
+        <p>
+          The time estimates assume a rank is reached at a fixed guess rate. They are
+          a rough scale, not a promise. The model is tiny and char-level; a real
+          attacker has better tools.
+        </p>
+        <p>
+          This is a defensive demonstration. Do not reuse a password because a toy model
+          fails to guess it.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        TARDITS RAT, level 1, CPU-trained on srvbtw. q4 weights and the ranked guesses
+        are one binary blob; the page has no build step and no network dependency after
+        the first load.
+      </p>
+    </footer>
+
+    <script type="module" src="./static/app.js"></script>
+  </body>
+</html>

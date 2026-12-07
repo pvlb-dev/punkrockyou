@@ -1,0 +1,176 @@
+{
+  "checkpoint": "runs/rat-96x4/best.pt",
+  "params": 579168,
+  "k": 10000,
+  "precision": "q4",
+  "test_passwords": 10000,
+  "model": {
+    "100": 0.0022,
+    "1000": 0.0152,
+    "10000": 0.072
+  },
+  "model_seen": {
+    "100": 0.0645,
+    "1000": 0.1805,
+    "10000": 0.3855
+  },
+  "baseline": {
+    "100": 0.0054,
+    "1000": 0.0361,
+    "10000": 0.1508
+  },
+  "median_rank_model": 3372.5,
+  "median_rank_baseline": 3035.5,
+  "bits_per_char": 3.8037366522447176,
+  "control_random": null,
+  "beam_seconds": 226.6,
+  "per_length": {
+    "4": {
+      "n": 24,
+      "model_hits": 13,
+      "baseline_hits": 18,
+      "seen_hits": 5,
+      "seen_n": 6
+    },
+    "5": {
+      "n": 304,
+      "model_hits": 76,
+      "baseline_hits": 124,
+      "seen_hits": 91,
+      "seen_n": 126
+    },
+    "6": {
+      "n": 2122,
+      "model_hits": 196,
+      "baseline_hits": 339,
+      "seen_hits": 269,
+      "seen_n": 715
+    },
+    "7": {
+      "n": 1853,
+      "model_hits": 146,
+      "baseline_hits": 270,
+      "seen_hits": 171,
+      "seen_n": 408
+    },
+    "8": {
+      "n": 2106,
+      "model_hits": 139,
+      "baseline_hits": 274,
+      "seen_hits": 129,
+      "seen_n": 415
+    },
+    "9": {
+      "n": 1322,
+      "model_hits": 76,
+      "baseline_hits": 181,
+      "seen_hits": 69,
+      "seen_n": 191
+    },
+    "10": {
+      "n": 1088,
+      "model_hits": 47,
+      "baseline_hits": 117,
+      "seen_hits": 27,
+      "seen_n": 95
+    },
+    "11": {
+      "n": 460,
+      "model_hits": 18,
+      "baseline_hits": 67,
+      "seen_hits": 7,
+      "seen_n": 27
+    },
+    "12": {
+      "n": 265,
+      "model_hits": 5,
+      "baseline_hits": 32,
+      "seen_hits": 3,
+      "seen_n": 11
+    },
+    "13": {
+      "n": 180,
+      "model_hits": 3,
+      "baseline_hits": 27,
+      "seen_hits": 0,
+      "seen_n": 5
+    },
+    "14": {
+      "n": 107,
+      "model_hits": 0,
+      "baseline_hits": 17,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "15": {
+      "n": 85,
+      "model_hits": 0,
+      "baseline_hits": 13,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "16": {
+      "n": 48,
+      "model_hits": 1,
+      "baseline_hits": 7,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "17": {
+      "n": 17,
+      "model_hits": 0,
+      "baseline_hits": 6,
+      "seen_hits": 0,
+      "seen_n": 1
+    },
+    "18": {
+      "n": 8,
+      "model_hits": 0,
+      "baseline_hits": 5,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "19": {
+      "n": 2,
+      "model_hits": 0,
+      "baseline_hits": 2,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "20": {
+      "n": 4,
+      "model_hits": 0,
+      "baseline_hits": 4,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "21": {
+      "n": 2,
+      "model_hits": 0,
+      "baseline_hits": 2,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "22": {
+      "n": 1,
+      "model_hits": 0,
+      "baseline_hits": 1,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "31": {
+      "n": 1,
+      "model_hits": 0,
+      "baseline_hits": 1,
+      "seen_hits": 0,
+      "seen_n": 0
+    },
+    "32": {
+      "n": 1,
+      "model_hits": 0,
+      "baseline_hits": 1,
+      "seen_hits": 0,
+      "seen_n": 0
+    }
+  }
+}
