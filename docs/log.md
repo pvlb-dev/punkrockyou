@@ -169,3 +169,15 @@ tidied version.
   beam 124 s (8h: 227 s).
 - Strict but small improvement. The shipped blob stays the 8-head model until
   the operator says to swap; the config and report are committed.
+
+### 2026-12-07 - swap to 24 heads
+
+- Master asked to swap the shipped model to the 24-head shape. Exported
+  `runs/rat-96x4-h24/best.pt`: blob 2,153,168 bytes, 573,024 params, q4 delta
+  +0.0130, page 2,179,989 bytes.
+- New finding `docs/findings/2026-12-07-recovery.md`: unseen 0.3% / 1.6% / 7.2%
+  (median 3,265), seen 6.5% / 18.9% / 39.5% (median 1,118), test bpc 3.794,
+  beam 126 s.
+- Page ranks now: `123456` #14, `password` #5, `iloveyou` #4. Screenshot at
+  `docs/assets/page.png`.
+- Tests: pytest 30 passed, Node 7/7, page 2.18 MB, privacy guard clean.
