@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="The punkrockyou pipeline in six steps: data, tokens, model, train, export, browser.">
+  <rect width="1200" height="420" fill="#0b0d10"/>
+
+  <text x="46" y="54" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700" fill="#e8edf4">FROM A LEAKED LIST TO A BROWSER METER, IN SIX STEPS</text>
+  <text x="46" y="82" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#93a0b4">one import from tardits; everything else is four small files</text>
+
+  <!-- 01 data -->
+  <g>
+    <rect x="46" y="130" width="168" height="190" rx="14" fill="#12161c" stroke="#263041"/>
+    <rect x="46" y="130" width="168" height="4" rx="2" fill="#8b5cf6"/>
+    <text x="62" y="164" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#93a0b4">01 · DATA</text>
+    <text x="62" y="196" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#e8edf4">pinned leak</text>
+    <text x="62" y="226" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">RockYou 2009</text>
+    <text x="62" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">via SecLists</text>
+    <text x="62" y="266" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">ASCII, 4-32, split</text>
+    <text x="62" y="298" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#8b5cf6">14.2M unique</text>
+  </g>
+  <g stroke="#f04e6e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M218 225 H232"/><path d="M226 218 L233 225 L226 232"/>
+  </g>
+
+  <!-- 02 tokens -->
+  <g>
+    <rect x="234" y="130" width="168" height="190" rx="14" fill="#12161c" stroke="#263041"/>
+    <rect x="234" y="130" width="168" height="4" rx="2" fill="#22d3ee"/>
+    <text x="250" y="164" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#93a0b4">02 · TOKENS</text>
+    <text x="250" y="196" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#e8edf4">length prefix</text>
+    <text x="250" y="226" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">94 chars + 29</text>
+    <text x="250" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">length tokens</text>
+    <text x="250" y="266" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#22d3ee">[&lt;L8&gt;] password</text>
+    <text x="250" y="298" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#22d3ee">1 doc = 1 password</text>
+  </g>
+  <g stroke="#f04e6e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M406 225 H420"/><path d="M414 218 L421 225 L414 232"/>
+  </g>
+
+  <!-- 03 model -->
+  <g>
+    <rect x="422" y="130" width="168" height="190" rx="14" fill="#12161c" stroke="#263041"/>
+    <rect x="422" y="130" width="168" height="4" rx="2" fill="#f04e6e"/>
+    <text x="438" y="164" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#93a0b4">03 · MODEL</text>
+    <text x="438" y="196" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#e8edf4">TARDITS RAT</text>
+    <text x="438" y="226" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">level 1, 4 blocks</text>
+    <text x="438" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">width 96</text>
+    <text x="438" y="266" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#f04e6e">24 heads of 4</text>
+    <text x="438" y="298" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f04e6e">573,024 params</text>
+  </g>
+  <g stroke="#f04e6e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M594 225 H608"/><path d="M602 218 L609 225 L602 232"/>
+  </g>
+
+  <!-- 04 train -->
+  <g>
+    <rect x="610" y="130" width="168" height="190" rx="14" fill="#12161c" stroke="#263041"/>
+    <rect x="610" y="130" width="168" height="4" rx="2" fill="#f97316"/>
+    <text x="626" y="164" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#93a0b4">04 · TRAIN</text>
+    <text x="626" y="196" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#e8edf4">one CPU</text>
+    <text x="626" y="226" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">1M documents</text>
+    <text x="626" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">20k steps, b=128</text>
+    <text x="626" y="266" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">AdamW 3e-4 cosine</text>
+    <text x="626" y="298" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f97316">59 min on CPU</text>
+  </g>
+  <g stroke="#f04e6e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M782 225 H796"/><path d="M790 218 L797 225 L790 232"/>
+  </g>
+
+  <!-- 05 export -->
+  <g>
+    <rect x="798" y="130" width="168" height="190" rx="14" fill="#12161c" stroke="#263041"/>
+    <rect x="798" y="130" width="168" height="4" rx="2" fill="#ffd166"/>
+    <text x="814" y="164" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#93a0b4">05 · EXPORT</text>
+    <text x="814" y="196" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#e8edf4">one blob</text>
+    <text x="814" y="226" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">q4 group 32</text>
+    <text x="814" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">fp32 gamma</text>
+    <text x="814" y="266" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">ranked guesses</text>
+    <text x="814" y="298" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#ffd166">2.15 MB blob</text>
+  </g>
+  <g stroke="#f04e6e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M970 225 H984"/><path d="M978 218 L985 225 L978 232"/>
+  </g>
+
+  <!-- 06 browser -->
+  <g>
+    <rect x="986" y="130" width="168" height="190" rx="14" fill="#12161c" stroke="#263041"/>
+    <rect x="986" y="130" width="168" height="4" rx="2" fill="#57d6a0"/>
+    <text x="1002" y="164" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#93a0b4">06 · BROWSER</text>
+    <text x="1002" y="196" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#e8edf4">Web Worker</text>
+    <text x="1002" y="226" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">score + rank</text>
+    <text x="1002" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">dumb generator</text>
+    <text x="1002" y="266" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#93a0b4">same-origin fetch</text>
+    <text x="1002" y="298" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#57d6a0">2.18 MB page</text>
+  </g>
+
+  <text x="46" y="374" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#ffd166">HELD-OUT 10k PASSWORDS: 7.2% RECOVERED AT 10k GUESSES · FREQUENCY BASELINE 15.1%</text>
+  <text x="46" y="398" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#57d6a0">NO STORAGE · NO ANALYTICS · NO SERVER CALL · THE PASSWORD NEVER LEAVES THE TAB</text>
+</svg>

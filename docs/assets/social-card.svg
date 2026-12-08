@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="punkrockyou: a tiny model that learned the world's dumbest passwords">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f04e6e" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#f04e6e" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#f04e6e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="480" fill="#0b0d10"/>
+  <g stroke="#141b26" stroke-width="1" opacity="0.85">
+    <path d="M60 0V480M120 0V480M180 0V480M240 0V480M300 0V480M360 0V480M420 0V480M480 0V480M540 0V480M600 0V480M660 0V480M720 0V480M780 0V480M840 0V480M900 0V480M960 0V480M1020 0V480M1080 0V480M1140 0V480"/>
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200M0 420H1200"/>
+  </g>
+
+  <ellipse cx="930" cy="250" rx="290" ry="210" fill="url(#glow)"/>
+  <ellipse cx="1060" cy="215" rx="150" ry="130" fill="url(#glow2)"/>
+
+  <!-- rat -->
+  <g>
+    <circle cx="888" cy="165" r="28" fill="#12161c" stroke="#f04e6e" stroke-width="4"/>
+    <circle cx="972" cy="165" r="28" fill="#12161c" stroke="#f04e6e" stroke-width="4"/>
+    <ellipse cx="930" cy="300" rx="64" ry="44" fill="#12161c" stroke="#f04e6e" stroke-width="4"/>
+    <circle cx="930" cy="205" r="52" fill="#12161c" stroke="#f04e6e" stroke-width="4"/>
+    <circle cx="912" cy="198" r="5" fill="#e8edf4"/>
+    <circle cx="948" cy="198" r="5" fill="#e8edf4"/>
+    <circle cx="930" cy="228" r="6" fill="#f04e6e"/>
+    <g stroke="#f04e6e" stroke-width="2.5" stroke-linecap="round">
+      <path d="M900 232 L852 222"/>
+      <path d="M900 241 L850 243"/>
+      <path d="M960 232 L1008 222"/>
+      <path d="M960 241 L1010 243"/>
+    </g>
+    <path d="M872 332 C 812 362 796 306 742 326" fill="none" stroke="#f04e6e" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- key -->
+  <g>
+    <circle cx="1060" cy="190" r="24" fill="none" stroke="#ffd166" stroke-width="4"/>
+    <rect x="1082" y="184" width="76" height="12" rx="6" fill="#ffd166"/>
+    <rect x="1136" y="196" width="10" height="18" rx="3" fill="#ffd166"/>
+    <rect x="1154" y="196" width="8" height="12" rx="2" fill="#ffd166"/>
+  </g>
+  <g fill="none" stroke="#57d6a0" stroke-width="3" stroke-linecap="round">
+    <path d="M846 112 h16 M854 104 v16"/>
+    <path d="M1122 312 h14 M1129 305 v14"/>
+    <path d="M792 372 h12 M798 366 v12"/>
+  </g>
+  <g>
+    <rect x="1032" y="252" width="58" height="30" rx="9" fill="#12161c" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="1061" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#8b5cf6">q4</text>
+  </g>
+
+  <!-- text -->
+  <text x="72" y="112" font-family="ui-monospace, Menlo, monospace" font-size="16" letter-spacing="6" fill="#93a0b4">TARDITS RAT · LEVEL 1</text>
+  <text x="68" y="202" font-family="ui-monospace, Menlo, monospace" font-size="86" font-weight="800"><tspan fill="#e8edf4">punk</tspan><tspan fill="#f04e6e">rockyou</tspan></text>
+  <text x="74" y="252" font-family="ui-monospace, Menlo, monospace" font-size="23" fill="#93a0b4">a tiny model that learned the world's dumbest passwords</text>
+
+  <!-- dumb-list chips -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="18">
+    <rect x="74" y="300" width="150" height="42" rx="10" fill="#12161c" stroke="#263041"/>
+    <text x="149" y="327" text-anchor="middle" fill="#ffd166">princess</text>
+    <rect x="238" y="300" width="160" height="42" rx="10" fill="#12161c" stroke="#263041"/>
+    <text x="318" y="327" text-anchor="middle" fill="#ffd166">12345678</text>
+    <rect x="412" y="300" width="150" height="42" rx="10" fill="#12161c" stroke="#263041"/>
+    <text x="487" y="327" text-anchor="middle" fill="#ffd166">babygirl</text>
+    <rect x="576" y="300" width="150" height="42" rx="10" fill="#12161c" stroke="#263041"/>
+    <text x="651" y="327" text-anchor="middle" fill="#ffd166">iloveyou</text>
+  </g>
+  <text x="74" y="408" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#57d6a0">573k params · 59 min on CPU · 2.15 MB blob · offline in your browser</text>
+</svg>

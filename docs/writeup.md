@@ -1,8 +1,10 @@
 # Build a password guesser in a browser tab with TARDITS
 
-![punkrockyou, the offline strength meter](assets/page.png)
+![punkrockyou, the dumb-password meter](assets/page.png)
 
-This is the long version of what the repository does: how a ~270k-parameter
+![The six-step pipeline](assets/architecture.svg)
+
+This is the long version of what the repository does: how a 573k-parameter
 RAT (Recurrent Attention Transformer) from [TARDITS](https://git.pvlb.dev/ml-lab/tardits)
 was trained from scratch on a leaked password corpus with one CPU, exported to
 q4, and shipped as a single blob that ranks passwords offline in the browser.
@@ -158,7 +160,7 @@ sampled by frequency, with a beam of 10,000 per length:
 
 The model does not beat the frequency list on unseen passwords. The baseline
 is the ideal case (it already contains every test password), but even making
-that allowance, the gap is the result: a 579k char-level RAT learns the shape
+that allowance, the gap is the result: a 573k char-level RAT learns the shape
 of common passwords well enough to put 7% of unseen types in its top 10k, and
 ranks the types it saw far better, but it does not reconstruct the frequency
 ordering of a leak it has not seen.

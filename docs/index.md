@@ -13,7 +13,7 @@ Latest numbers live in [`findings/`](findings/); the work log is
 | data pipeline (pinned RockYou + PWDB, filter, hash split) | `data/` | reproducible |
 | length-token RAT, document training loop | `train/` | CPU run |
 | q4 blob + per-length beam guesses | `export/` | one binary file |
-| offline strength meter | `web/` | no server call |
+| dumbness meter + generator | `web/` | no server call |
 | held-out recovery vs frequency baseline | `train/eval.py` | see findings |
 | dataset release | `dataset/` | published privately on Kaggle, public flip is operator's call |
 
@@ -33,7 +33,7 @@ Latest numbers live in [`findings/`](findings/); the work log is
 
 ## Honest limits
 
-- Character-level 270k model, 1M training documents, one CPU; this is a demo,
+- Character-level 573k model, 1M training documents, one CPU; this is a demo,
   not an attack.
 - The guesses are a beam-search artifact of this model; the page reports a rank
   inside the shipped list, never a fabricated global rank.
