@@ -6,14 +6,16 @@
 
 **a 573k-parameter RAT that learned the world's dumbest passwords, in 59 minutes, on one CPU**
 
-[Forgejo](https://git.pvlb.dev/ml-lab/punkrockyou) · [the demo](web/) · [findings](docs/findings/) · [walkthrough](docs/writeup.md) · [dataset card](docs/dataset-card.md)
+[Forgejo](https://git.pvlb.dev/ml-lab/punkrockyou) · [the demo](web/) · [findings](docs/findings/) · [walkthrough](docs/writeup.md) · [dataset](https://www.kaggle.com/datasets/pavelburda/punkrockyou-filtered-passwords)
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-8b5cf6?style=flat-square)
 ![params](https://img.shields.io/badge/params-573k-f04e6e?style=flat-square)
 ![blob](https://img.shields.io/badge/blob-2.15%20MB-ffd166?style=flat-square)
 ![page](https://img.shields.io/badge/page-2.18%20MB-57d6a0?style=flat-square)
 ![cpu](https://img.shields.io/badge/CPU-59%20min-22d3ee?style=flat-square)
-![dataset](https://img.shields.io/badge/dataset-Kaggle%20(private)-f97316?style=flat-square)
+[![dataset](https://img.shields.io/badge/dataset-Kaggle-f97316?style=flat-square)](https://www.kaggle.com/datasets/pavelburda/punkrockyou-filtered-passwords)
+
+<sub>GitHub mirror: <a href="https://github.com/pvlb-dev/punkrockyou">pvlb-dev/punkrockyou</a></sub>
 
 </div>
 
@@ -318,10 +320,10 @@ the sampling cap, the readout bug, the fine-tune null).
   [SecLists](https://github.com/danielmiessler/SecLists) at commit
   `c2920da8…`. No new licence is asserted over the leaked passwords; the
   weights are a model of public breach data, for defensive research.
-- **Dataset:** the filtered train/val/test is a private Kaggle release,
+- **Dataset:** the filtered train/val/test is a public Kaggle release,
   [pavelburda/punkrockyou-filtered-passwords](https://www.kaggle.com/datasets/pavelburda/punkrockyou-filtered-passwords)
-  (1M / 10k / 10k rows, password column only, source and filter card included).
-  Making it public is the operator's call.
+  (1M / 10k / 10k rows, password column only, source and filter card included;
+  the dataset description links back to this project).
 - **Siblings:** [TARDITS](https://git.pvlb.dev/ml-lab/tardits) (the RAT) and
   [WINK](https://git.pvlb.dev/ml-lab/wink) (the browser-demo precedent).
 
@@ -357,9 +359,8 @@ Keep the tone dry; the joke is the model, not the viewer.
 
 ## Outlook
 
-- **Public now** (Forgejo). A GitHub mirror is the next operator step; the
-  TARDITS repo is the pattern.
-- **Translations** (English-only for now).
+- **Public on Forgejo and GitHub.** Both are live; translations are the next
+  presentation step (English-only for now).
 - A **mangling baseline** (leet, digit suffixes, keyboard walks) to make the
   meter a fairer toy, and maybe a hybrid ranker: model probability plus
   frequency, which is what a real guesser does.

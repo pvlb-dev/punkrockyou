@@ -192,3 +192,14 @@ tidied version.
   records the delivered hero and keeps the social card as the poster variant.
 - README hero source, alt text, credit line and the outlook (public done, mirror
   next) updated.
+
+### 2026-12-10 - dataset public, mirror live
+
+- The Kaggle dataset is public now: version 2, updated description with a
+  short "what it is" and the link to https://git.pvlb.dev/ml-lab/punkrockyou.
+  The CLI's `datasets version` does not change visibility, so the settings were
+  updated through the Kaggle client's `dataset_metadata_update` (same auth,
+  `isPrivate: false`). Anonymous dataset page and API now return 200.
+- The GitHub push mirror is live (https://github.com/pvlb-dev/punkrockyou), so
+  the README header now carries the mirror line; the dataset badge and the top
+  navigation point at the public dataset again.
