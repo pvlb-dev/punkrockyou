@@ -19,22 +19,18 @@ README already points at them.
 
 ## Slots
 
-### 1. `hero.png` - the README banner
+### 1. `hero.jpeg` - the README banner (delivered)
 
-- Size **1200 x 420** (a 1200 x 480 version is fine; the README scales it).
-- Current placeholder: a vector rat holding a key over a keyboard, generated
-  from `hero.svg` (editable source).
-- **No text**: the README supplies the title, tagline and badges above it.
-- Subject: a small neon rat, a key, a hint of a keyboard/terminal, dark grid,
-  pink glow, a few green sparkles. Keep the rat cute, not menacing.
-
-Prompt to start from (edit freely):
-
-> Wide 1200x420 banner illustration for a hacker demo called "punkrockyou".
-> A small friendly neon rat holding a golden key, standing on a dark keyboard,
-> dark near-black background with a subtle grid, magenta and gold rim light,
-> cyan and green accents, flat vector/cyberpunk poster style, high contrast,
-> lots of empty dark space, no text, no logos, no watermark.
+- **1600 x 900**, 318 KB, generated with Gemini by the operator on 2026-12-10.
+- The prompt started from the repo's earlier vector draft: a cyberpunk rat in a
+  hoodie typing on a keyboard, surrounded by neon password chips (letmein,
+  h4Xx0r, password7171, ...) and code panels, with the PUNKROCKYOU wordmark and
+  the line "573k-parameter RAT · dumb password generator".
+- Text in the art is fine for a poster hero; keep it legible and matching the
+  copy. The README title/badges sit above it, so avoid making the art taller
+  than 16:9.
+- To replace: keep the filename `hero.jpeg` and the README picks it up. The old
+  vector placeholder (`hero.png` / `hero.svg`) is retired.
 
 ### 2. `architecture.svg` - the six-step pipeline
 
@@ -61,7 +57,7 @@ Prompt to start from (edit freely):
 A solid storyboard is in the README ("Make a video from this README" section).
 Visuals to feed it, in order:
 
-1. `hero.png` - hook, "573k parameters, one CPU, 59 minutes".
+1. `hero.jpeg` - hook, "573k parameters, one CPU, 59 minutes".
 2. `architecture.svg` - the six steps.
 3. `page.png` - the live demo, `123456` landing at #14.
 4. the limits table - `kevin` vs `k3vin`; "not in the list is not safe".
