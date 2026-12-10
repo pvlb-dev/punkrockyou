@@ -15,7 +15,7 @@ Latest numbers live in [`findings/`](findings/); the work log is
 | q4 blob + per-length beam guesses | `export/` | one binary file |
 | dumbness meter + generator | `web/` | no server call |
 | held-out recovery vs frequency baseline | `train/eval.py` | see findings |
-| dataset release | `dataset/` | published privately on Kaggle, public flip is operator's call |
+| dataset release | `dataset/` | public on Kaggle, linked from the README |
 
 ## Findings
 

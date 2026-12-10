@@ -7,6 +7,6 @@
     }
   ],
   "subtitle": "Filtered RockYou passwords, password column only, hash split",
-  "description": "Derived from the RockYou 2009 leak as packaged by SecLists (commit c2920da8a685ea1a0c88ddbe0898a650b006ba5d). Printable ASCII, 4-32 characters, deduplicated, hash-split. Passwords only; no usernames, e-mails or IPs. See README.md for sources, filters and licence notes.",
-  "isPrivate": true
+  "description": "Filtered RockYou-style password set used to train the punkrockyou RAT: 1,000,000 train + 10,000 validation + 10,000 test passwords, printable ASCII, 4-32 characters, deduplicated and hash-split, password column only. Sources, filters and licence notes are in README.md. Project, model and walkthrough: https://git.pvlb.dev/ml-lab/punkrockyou. Derived from the RockYou 2009 leak as packaged by SecLists (commit c2920da8); no usernames, e-mails or IPs; no new licence is asserted over the passwords.",
+  "isPrivate": false
 }
