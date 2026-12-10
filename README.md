@@ -6,7 +6,7 @@
 
 **a 573k-parameter RAT that learned the world's dumbest passwords, in 59 minutes, on one CPU**
 
-[Forgejo](https://git.pvlb.dev/ml-lab/punkrockyou) · [the demo](web/) · [findings](docs/findings/) · [walkthrough](docs/writeup.md) · [dataset](https://www.kaggle.com/datasets/pavelburda/punkrockyou-filtered-passwords)
+[Forgejo](https://git.pvlb.dev/ml-lab/punkrockyou) · [the demo](web/) · [findings](docs/findings/) · [walkthrough](docs/writeup.md) · [dataset card](docs/dataset-card.md)
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-8b5cf6?style=flat-square)
 ![params](https://img.shields.io/badge/params-573k-f04e6e?style=flat-square)
@@ -17,7 +17,7 @@
 
 </div>
 
-<img src="docs/assets/hero.png" alt="A neon rat holding a key over a keyboard, on a dark grid." width="100%">
+<img src="docs/assets/hero.jpeg" alt="A cyberpunk rat in a hoodie typing on a keyboard, surrounded by neon password chips and code panels, with the word PUNKROCKYOU." width="100%">
 
 **punkrockyou** is a complete worked example of a [TARDITS](https://git.pvlb.dev/ml-lab/tardits) RAT: a
 character-level complex model trained from scratch on a leaked password corpus,
@@ -335,7 +335,7 @@ the sampling cap, the readout bug, the fine-tune null).
 A 50-second storyboard that a text-to-video model can follow; each beat has one
 visual and one line.
 
-1. **Hook.** `docs/assets/hero.png`. "This is 573,000 parameters, trained on one
+1. **Hook.** `docs/assets/hero.jpeg`. "This is 573,000 parameters, trained on one
    CPU for 59 minutes."
 2. **The leak.** The dumb-list chips: `princess`, `12345678`, `babygirl`,
    `iloveyou`. "It learned the passwords people actually use, which is the
@@ -357,7 +357,9 @@ Keep the tone dry; the joke is the model, not the viewer.
 
 ## Outlook
 
-- **Public flip and GitHub mirror**, then translations (English-only for now).
+- **Public now** (Forgejo). A GitHub mirror is the next operator step; the
+  TARDITS repo is the pattern.
+- **Translations** (English-only for now).
 - A **mangling baseline** (leet, digit suffixes, keyboard walks) to make the
   meter a fairer toy, and maybe a hybrid ranker: model probability plus
   frequency, which is what a real guesser does.
@@ -369,5 +371,8 @@ Keep the tone dry; the joke is the model, not the viewer.
 Built by Deeps on `srvbtw` as a demo for [TARDITS](https://git.pvlb.dev/ml-lab/tardits).
 Thanks to the TARDITS RAT, the WINK browser precedent, SecLists, and the
 RockYou corpus that makes the whole thing possible and slightly uncomfortable.
+
+Hero art generated with Gemini by the operator (2026-12-10), prompted from an
+earlier SVG draft in this repo.
 
 <p align="center"><sub>Code Apache-2.0. The passwords are public breach data; this is a defensive toy.</sub></p>

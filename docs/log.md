@@ -181,3 +181,14 @@ tidied version.
 - Page ranks now: `123456` #14, `password` #5, `iloveyou` #4. Screenshot at
   `docs/assets/page.png`.
 - Tests: pytest 30 passed, Node 7/7, page 2.18 MB, privacy guard clean.
+
+### 2026-12-10 - public and a hero
+
+- The repo is public on Forgejo (`private: false`). The GitHub mirror is not up
+  yet (404 for the expected URL); TARDITS is the pattern when it is.
+- The operator generated a hero with Gemini from the README's vector draft:
+  2688x1512 source, committed as a 1600x900 / 318 KB `docs/assets/hero.jpeg`.
+  The placeholder `hero.png` / `hero.svg` are retired; `docs/art-brief.md` now
+  records the delivered hero and keeps the social card as the poster variant.
+- README hero source, alt text, credit line and the outlook (public done, mirror
+  next) updated.
