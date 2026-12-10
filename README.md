@@ -6,7 +6,7 @@
 
 **a 573k-parameter RAT that learned the world's dumbest passwords, in 59 minutes, on one CPU**
 
-[Forgejo](https://git.pvlb.dev/ml-lab/punkrockyou) · [the demo](web/) · [findings](docs/findings/) · [walkthrough](docs/writeup.md) · [dataset](https://www.kaggle.com/datasets/pavelburda/punkrockyou-filtered-passwords)
+[Forgejo](https://git.pvlb.dev/ml-lab/punkrockyou) · [the demo](web/) · [findings](docs/findings/) · [walkthrough](docs/writeup.md) · [dataset card](docs/dataset-card.md)
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-8b5cf6?style=flat-square)
 ![params](https://img.shields.io/badge/params-573k-f04e6e?style=flat-square)
